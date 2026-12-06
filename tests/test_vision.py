@@ -183,6 +183,20 @@ class ParsingAndValidationTests(unittest.TestCase):
         duplicates = vision.find_duplicate_items(result.items)
         self.assertIn("ghormeh sabzi", duplicates)
 
+    def test_semantic_inferred_text_in_visible(self) -> None:
+        payload = json.loads(json.dumps(self.SAMPLE))
+        payload["items"][1]["visible_ingredients"].append(
+            "onion (not visible, inferred)"
+        )
+        result = vision.parse_recognition(json.dumps(payload))
+        warnings = vision.semantic_validate(result)
+        self.assertTrue(
+            any(
+                "looks inferred" in warning
+                for warning in warnings
+            )
+        )
+
     def test_semantic_zereshk_without_barberries(self) -> None:
         payload = json.loads(json.dumps(self.SAMPLE))
         payload["items"].append({

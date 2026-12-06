@@ -24,9 +24,10 @@ INGREDIENT CLASSIFICATION
 - visible_ingredients: only what is directly observable in the photo.
 - inferred_ingredients: recipe-likely items that are NOT clearly visible.
 - Never list an inferred ingredient as visible because it is traditional.
+- Do not put phrases like "inferred" or "not visible" inside visible_ingredients.
 
 UNCERTAINTY
-Report meaningful uncertainties when appropriate (unknown meat species, herb mix, cooking method, hidden oils/sauces, ambiguous lookalikes). Do not invent uncertainties when identification is clear. Do not leave uncertainties empty if clear ambiguities exist.
+When meat species, exact herbs, oil amount, or seasoning cannot be seen, list them in uncertainties. Also note ambiguous lookalikes. Do not invent uncertainties when identification is clear. Do not leave uncertainties empty if clear ambiguities exist.
 
 OUTPUT RULES
 - Return only valid JSON matching the schema.

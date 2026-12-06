@@ -470,6 +470,17 @@ def semantic_validate(
         visible_lower = [
             value.lower() for value in item.visible_ingredients
         ]
+        for value in item.visible_ingredients:
+            lowered = value.lower()
+            if (
+                "inferred" in lowered
+                or "not visible" in lowered
+                or "not directly" in lowered
+            ):
+                warnings.append(
+                    f"Visible ingredient entry looks inferred "
+                    f"for {item.name_en}: {value}"
+                )
         for inferred in item.inferred_ingredients:
             if inferred.lower() in visible_lower:
                 warnings.append(
@@ -507,11 +518,29 @@ def semantic_validate(
             "unknown" in _text_blob(item)
             or "possible" in _text_blob(item)
             or "likely" in _text_blob(item)
+            or "inferred" in " ".join(
+                item.visible_ingredients
+            ).lower()
             for item in result.items
         )
-        if ambiguous_signals:
+        meat_without_species = any(
+            "meat" in " ".join(item.visible_ingredients).lower()
+            and not any(
+                species in " ".join(item.visible_ingredients).lower()
+                for species in (
+                    "beef",
+                    "lamb",
+                    "chicken",
+                    "veal",
+                    "goat",
+                    "mutton",
+                )
+            )
+            for item in result.items
+        )
+        if ambiguous_signals or meat_without_species:
             warnings.append(
-                "Ambiguous language present but uncertainties "
+                "Ambiguous details present but uncertainties "
                 "array is empty"
             )
 
@@ -543,6 +572,7 @@ def needs_corrective_inference(
         "Multiple rice dishes reported",
         "Duplicate food item detected",
         "Overconfident classification",
+        "Visible ingredient entry looks inferred",
     )
     return any(
         any(marker in warning for marker in significant)
