@@ -19,12 +19,16 @@ CATEGORY_COVERAGE = {
     ],
     "rice_dishes": [
         "chelow",
+        "saffron_rice",
+        "chelow_saffron",
         "zereshk_polo",
         "baghali_polo",
         "adas_polo",
         "tahchin",
         "loobia_polo",
         "sabzi_polo",
+        "albaloo_polo",
+        "tahdig",
     ],
     "kebabs": [
         "koobideh",
@@ -32,14 +36,24 @@ CATEGORY_COVERAGE = {
         "barg",
         "chenjeh",
     ],
-    "other_persian": [
+    "soups_and_ash": [
         "ash_reshteh",
         "abgoosht",
+    ],
+    "persian_appetizers_and_sides": [
         "kuku_sabzi",
         "mirza_ghasemi",
         "kashk_bademjan",
         "kotlet",
         "salad_shirazi",
+        "mast_o_khiar",
+        "sabzi_khordan",
+        "dolmeh",
+    ],
+    "persian_breakfast": [
+        "noon_panir_sabzi",
+        "omelet_gojeh",
+        "halim",
     ],
 }
 

@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0",
+  "description": "Persian dish nutrition reference ranges linked by canonical_id. Values are recipe-derived estimates per 100g cooked edible portion unless noted. Never treat a single point as universal.",
+  "records": [
+    {
+      "canonical_id": "ghormeh_sabzi",
+      "name_en": "Ghormeh Sabzi",
+      "name_fa": "قرمه سبزی",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 120, "typical": 149, "high": 190},
+        "protein_g": {"low": 8, "typical": 10, "high": 14},
+        "carbohydrates_g": {"low": 5, "typical": 8, "high": 12},
+        "fat_g": {"low": 6, "typical": 9, "high": 14},
+        "fiber_g": {"low": 2, "typical": 3, "high": 5}
+      },
+      "cooking_method": "simmered stew",
+      "recipe_notes": "Oil quantity and meat cut drive most variance.",
+      "source": "recipe-derived aggregate (Fitova-style common recipe + USDA ingredients)",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "gheymeh",
+      "name_en": "Gheymeh",
+      "name_fa": "قیمه",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 140, "typical": 176, "high": 220},
+        "protein_g": {"low": 8, "typical": 10, "high": 13},
+        "carbohydrates_g": {"low": 10, "typical": 14, "high": 18},
+        "fat_g": {"low": 7, "typical": 10, "high": 14},
+        "fiber_g": {"low": 2, "typical": 3, "high": 4}
+      },
+      "cooking_method": "simmered stew",
+      "recipe_notes": "Fried potato sticks increase fat and carbs.",
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "fesenjan",
+      "name_en": "Fesenjan",
+      "name_fa": "فسنجان",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 180, "typical": 233, "high": 300},
+        "protein_g": {"low": 10, "typical": 13, "high": 16},
+        "carbohydrates_g": {"low": 8, "typical": 12, "high": 16},
+        "fat_g": {"low": 12, "typical": 16, "high": 24},
+        "fiber_g": {"low": 2, "typical": 3, "high": 4}
+      },
+      "cooking_method": "simmered walnut stew",
+      "recipe_notes": "Walnut quantity dominates energy density.",
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "karafs",
+      "name_en": "Karafs",
+      "name_fa": "خورش کرفس",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 100, "typical": 122, "high": 160},
+        "protein_g": {"low": 7, "typical": 9, "high": 12},
+        "carbohydrates_g": {"low": 4, "typical": 6, "high": 9},
+        "fat_g": {"low": 5, "typical": 8, "high": 11},
+        "fiber_g": {"low": 2, "typical": 3, "high": 4}
+      },
+      "cooking_method": "simmered stew",
+      "recipe_notes": null,
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "bademjan",
+      "name_en": "Bademjan",
+      "name_fa": "خورش بادمجان",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 110, "typical": 147, "high": 200},
+        "protein_g": {"low": 5, "typical": 8, "high": 11},
+        "carbohydrates_g": {"low": 6, "typical": 9, "high": 12},
+        "fat_g": {"low": 7, "typical": 10, "high": 16},
+        "fiber_g": {"low": 2, "typical": 3, "high": 5}
+      },
+      "cooking_method": "fried eggplant then stewed",
+      "recipe_notes": "Frying oil absorption is the main uncertainty.",
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "chelow",
+      "name_en": "Chelow",
+      "name_fa": "چلو",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 110, "typical": 130, "high": 160},
+        "protein_g": {"low": 2, "typical": 2.5, "high": 3.5},
+        "carbohydrates_g": {"low": 24, "typical": 28, "high": 32},
+        "fat_g": {"low": 0.5, "typical": 1.5, "high": 4},
+        "fiber_g": {"low": 0.3, "typical": 0.5, "high": 1}
+      },
+      "cooking_method": "drained steamed rice",
+      "recipe_notes": "Butter/oil and tahdig change density.",
+      "source": "USDA cooked white rice + recipe oil adjustment",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "chelow_saffron",
+      "name_en": "Chelow with saffron rice",
+      "name_fa": "چلو زعفرانی",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 115, "typical": 140, "high": 175},
+        "protein_g": {"low": 2, "typical": 2.5, "high": 3.5},
+        "carbohydrates_g": {"low": 24, "typical": 28, "high": 32},
+        "fat_g": {"low": 1, "typical": 2.5, "high": 5},
+        "fiber_g": {"low": 0.3, "typical": 0.5, "high": 1}
+      },
+      "cooking_method": "steamed layered rice",
+      "recipe_notes": "Saffron coloring alone adds negligible calories; butter/oil does.",
+      "source": "recipe-derived from chelow",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "zereshk_polo",
+      "name_en": "Zereshk Polo",
+      "name_fa": "زرشک پلو",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 140, "typical": 173, "high": 210},
+        "protein_g": {"low": 2, "typical": 3, "high": 4},
+        "carbohydrates_g": {"low": 26, "typical": 30, "high": 34},
+        "fat_g": {"low": 2, "typical": 4, "high": 7},
+        "fiber_g": {"low": 0.5, "typical": 1, "high": 2}
+      },
+      "cooking_method": "steamed mixed rice",
+      "recipe_notes": "Sugar and butter for barberries increase carbs/fat.",
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "baghali_polo",
+      "name_en": "Baghali Polo",
+      "name_fa": "باقالی پلو",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 130, "typical": 157, "high": 190},
+        "protein_g": {"low": 3, "typical": 4, "high": 6},
+        "carbohydrates_g": {"low": 24, "typical": 28, "high": 32},
+        "fat_g": {"low": 2, "typical": 3.5, "high": 6},
+        "fiber_g": {"low": 1, "typical": 2, "high": 3}
+      },
+      "cooking_method": "steamed mixed rice",
+      "recipe_notes": null,
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "adas_polo",
+      "name_en": "Adas Polo",
+      "name_fa": "عدس پلو",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 145, "typical": 176, "high": 210},
+        "protein_g": {"low": 4, "typical": 5.5, "high": 7},
+        "carbohydrates_g": {"low": 24, "typical": 28, "high": 33},
+        "fat_g": {"low": 3, "typical": 5, "high": 8},
+        "fiber_g": {"low": 2, "typical": 3, "high": 4}
+      },
+      "cooking_method": "steamed mixed rice",
+      "recipe_notes": null,
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "loobia_polo",
+      "name_en": "Loobia Polo",
+      "name_fa": "لوبیا پلو",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 140, "typical": 172, "high": 210},
+        "protein_g": {"low": 5, "typical": 7, "high": 9},
+        "carbohydrates_g": {"low": 20, "typical": 24, "high": 28},
+        "fat_g": {"low": 4, "typical": 6, "high": 9},
+        "fiber_g": {"low": 2, "typical": 3, "high": 4}
+      },
+      "cooking_method": "steamed mixed rice",
+      "recipe_notes": null,
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "sabzi_polo",
+      "name_en": "Sabzi Polo",
+      "name_fa": "سبزی پلو",
+      "serving_size_g": 200,
+      "per_100g": {
+        "calories_kcal": {"low": 125, "typical": 157, "high": 190},
+        "protein_g": {"low": 2.5, "typical": 3.5, "high": 5},
+        "carbohydrates_g": {"low": 24, "typical": 28, "high": 32},
+        "fat_g": {"low": 2, "typical": 3.5, "high": 6},
+        "fiber_g": {"low": 1, "typical": 2, "high": 3}
+      },
+      "cooking_method": "steamed herb rice",
+      "recipe_notes": null,
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "koobideh",
+      "name_en": "Koobideh",
+      "name_fa": "کباب کوبیده",
+      "serving_size_g": 120,
+      "per_100g": {
+        "calories_kcal": {"low": 200, "typical": 250, "high": 320},
+        "protein_g": {"low": 18, "typical": 22, "high": 26},
+        "carbohydrates_g": {"low": 0, "typical": 1, "high": 3},
+        "fat_g": {"low": 14, "typical": 18, "high": 24},
+        "fiber_g": {"low": 0, "typical": 0, "high": 0}
+      },
+      "cooking_method": "charcoal grilled",
+      "recipe_notes": "Fat content of ground meat varies widely.",
+      "source": "recipe-derived / grilled ground meat analogs",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "joojeh_kabab",
+      "name_en": "Joojeh Kabab",
+      "name_fa": "جوجه کباب",
+      "serving_size_g": 150,
+      "per_100g": {
+        "calories_kcal": {"low": 140, "typical": 170, "high": 220},
+        "protein_g": {"low": 20, "typical": 24, "high": 28},
+        "carbohydrates_g": {"low": 0, "typical": 1, "high": 3},
+        "fat_g": {"low": 5, "typical": 8, "high": 12},
+        "fiber_g": {"low": 0, "typical": 0, "high": 0}
+      },
+      "cooking_method": "grilled",
+      "recipe_notes": "Skin-on vs skinless and oil marinade change fat.",
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "ash_reshteh",
+      "name_en": "Ash Reshteh",
+      "name_fa": "آش رشته",
+      "serving_size_g": 300,
+      "per_100g": {
+        "calories_kcal": {"low": 70, "typical": 95, "high": 130},
+        "protein_g": {"low": 3, "typical": 4.5, "high": 6},
+        "carbohydrates_g": {"low": 10, "typical": 13, "high": 17},
+        "fat_g": {"low": 2, "typical": 3.5, "high": 6},
+        "fiber_g": {"low": 2, "typical": 3, "high": 5}
+      },
+      "cooking_method": "simmered",
+      "recipe_notes": "Kashk and fried onion toppings increase fat.",
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "salad_shirazi",
+      "name_en": "Salad Shirazi",
+      "name_fa": "سالاد شیرازی",
+      "serving_size_g": 100,
+      "per_100g": {
+        "calories_kcal": {"low": 20, "typical": 35, "high": 60},
+        "protein_g": {"low": 0.5, "typical": 1, "high": 1.5},
+        "carbohydrates_g": {"low": 3, "typical": 5, "high": 7},
+        "fat_g": {"low": 0.5, "typical": 1.5, "high": 4},
+        "fiber_g": {"low": 1, "typical": 1.5, "high": 2.5}
+      },
+      "cooking_method": "raw mixed",
+      "recipe_notes": "Oil in dressing is the main variable.",
+      "source": "USDA vegetable analogs + dressing assumption",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "kuku_sabzi",
+      "name_en": "Kuku Sabzi",
+      "name_fa": "کوکو سبزی",
+      "serving_size_g": 100,
+      "per_100g": {
+        "calories_kcal": {"low": 150, "typical": 202, "high": 260},
+        "protein_g": {"low": 8, "typical": 10, "high": 13},
+        "carbohydrates_g": {"low": 3, "typical": 5, "high": 8},
+        "fat_g": {"low": 10, "typical": 15, "high": 22},
+        "fiber_g": {"low": 1, "typical": 2, "high": 3}
+      },
+      "cooking_method": "pan fried",
+      "recipe_notes": "Oil absorption dominates.",
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "kashk_bademjan",
+      "name_en": "Kashk Bademjan",
+      "name_fa": "کشک بادمجان",
+      "serving_size_g": 150,
+      "per_100g": {
+        "calories_kcal": {"low": 110, "typical": 138, "high": 190},
+        "protein_g": {"low": 3, "typical": 4, "high": 6},
+        "carbohydrates_g": {"low": 6, "typical": 8, "high": 11},
+        "fat_g": {"low": 7, "typical": 10, "high": 15},
+        "fiber_g": {"low": 2, "typical": 3, "high": 4}
+      },
+      "cooking_method": "fried then mixed",
+      "recipe_notes": null,
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "mirza_ghasemi",
+      "name_en": "Mirza Ghasemi",
+      "name_fa": "میرزا قاسمی",
+      "serving_size_g": 150,
+      "per_100g": {
+        "calories_kcal": {"low": 100, "typical": 127, "high": 170},
+        "protein_g": {"low": 4, "typical": 5, "high": 7},
+        "carbohydrates_g": {"low": 5, "typical": 7, "high": 10},
+        "fat_g": {"low": 6, "typical": 9, "high": 13},
+        "fiber_g": {"low": 2, "typical": 3, "high": 4}
+      },
+      "cooking_method": "grilled then sauteed",
+      "recipe_notes": null,
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    },
+    {
+      "canonical_id": "kotlet",
+      "name_en": "Kotlet",
+      "name_fa": "کتلت",
+      "serving_size_g": 60,
+      "per_100g": {
+        "calories_kcal": {"low": 180, "typical": 237, "high": 300},
+        "protein_g": {"low": 10, "typical": 13, "high": 16},
+        "carbohydrates_g": {"low": 8, "typical": 12, "high": 16},
+        "fat_g": {"low": 10, "typical": 15, "high": 22},
+        "fiber_g": {"low": 1, "typical": 1.5, "high": 2}
+      },
+      "cooking_method": "pan fried",
+      "recipe_notes": null,
+      "source": "recipe-derived aggregate",
+      "source_quality": "tier_b_recipe",
+      "version": "2026-03-22"
+    }
+  ]
+}

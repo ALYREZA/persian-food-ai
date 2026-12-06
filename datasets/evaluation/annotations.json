@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
   "split": "evaluation",
-  "description": "Held-out evaluation set. Currently empty — no evaluation images have been collected yet. Keep this split disjoint from development/regression fixtures such as meal.jpg.",
+  "description": "Held-out seed evaluation set. Synthetic non-food controls are project-local; food images are Wikimedia Commons with attribution.",
   "images": []
 }

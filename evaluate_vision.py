@@ -196,17 +196,20 @@ def run_inference(
 ) -> dict[str, Any]:
     """Run one recognition call and capture raw + normalized payloads."""
     started = time.perf_counter()
+    # Always enable diagnostics so rejected aliases are measurable (V4-04).
     recognition, metrics = recognize_food_with_metrics(
         image_path,
         config=config,
         stream_to_stderr=False,
         allow_correction=True,
-        enable_diagnostics=compare_raw,
+        enable_diagnostics=True,
     )
-    diagnostics = get_last_diagnostics() if compare_raw else None
+    diagnostics = get_last_diagnostics()
     raw_payload = None
     if diagnostics:
         raw_payload = diagnostics.get("parsed_before_normalization")
+    elif compare_raw:
+        raw_payload = None
 
     schema_valid = True
     try:
@@ -214,13 +217,20 @@ def run_inference(
     except Exception:
         schema_valid = False
 
+    metrics_payload = asdict(metrics)
+    if diagnostics:
+        metrics_payload["rejected_alternative_names"] = list(
+            diagnostics.get("rejected_alternative_names") or []
+        )
+
     return {
         "status": "ok",
         "error": None,
         "timed_out": False,
         "recognition_normalized": recognition,
         "recognition_raw": raw_payload,
-        "metrics": asdict(metrics),
+        "diagnostics": diagnostics,
+        "metrics": metrics_payload,
         "schema_valid": schema_valid,
         "wall_seconds": round(time.perf_counter() - started, 4),
         "from_cache": False,
@@ -289,6 +299,7 @@ def evaluate_one(
     timed_out = bool(prediction.get("timed_out"))
     error = prediction.get("error")
 
+    diagnostics = prediction.get("diagnostics")
     normalized_eval = evaluate_prediction(
         prediction.get("recognition_normalized"),
         annotation,
@@ -297,6 +308,7 @@ def evaluate_one(
         schema_valid=prediction.get("schema_valid"),
         timed_out=timed_out,
         label="normalized",
+        diagnostics=diagnostics,
     )
     results = [normalized_eval]
 
@@ -323,6 +335,7 @@ def evaluate_one(
                     schema_valid=raw_schema_valid,
                     timed_out=False,
                     label="raw",
+                    diagnostics=None,
                 )
             )
 

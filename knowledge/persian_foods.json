@@ -2,6 +2,8 @@
   {
     "id": "ghormeh_sabzi",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_stews",
     "name_fa": "قرمه سبزی",
     "name_en": "Ghormeh Sabzi",
     "alternative_names": [
@@ -33,11 +35,17 @@
       "onion",
       "oil"
     ],
+    "cooking_methods": ["simmered", "stewed"],
+    "regional_variations": [
+      "herb blend and bean type vary by household"
+    ],
     "commonly_confused_with": ["gheymeh", "karafs", "fesenjan"]
   },
   {
     "id": "gheymeh",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_stews",
     "name_fa": "قیمه",
     "name_en": "Gheymeh",
     "alternative_names": ["Khoresh Gheymeh", "Gheimeh", "خورش قیمه"],
@@ -61,11 +69,17 @@
       "onion",
       "oil"
     ],
+    "cooking_methods": ["simmered", "stewed"],
+    "regional_variations": [
+      "potato sticks optional; some regions add eggplant"
+    ],
     "commonly_confused_with": ["ghormeh_sabzi", "bademjan"]
   },
   {
     "id": "fesenjan",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_stews",
     "name_fa": "فسنجان",
     "name_en": "Fesenjan",
     "alternative_names": ["Khoresh Fesenjan", "Fesenjoon", "خورش فسنجان"],
@@ -86,11 +100,17 @@
       "onion",
       "oil"
     ],
+    "cooking_methods": ["simmered", "stewed"],
+    "regional_variations": [
+      "sweetness and thickness vary; Gilan-style is common"
+    ],
     "commonly_confused_with": ["ghormeh_sabzi"]
   },
   {
     "id": "karafs",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_stews",
     "name_fa": "خورش کرفس",
     "name_en": "Karafs",
     "alternative_names": ["Khoresh Karafs", "Celery Stew"],
@@ -111,11 +131,15 @@
       "lime juice",
       "oil"
     ],
+    "cooking_methods": ["simmered", "stewed"],
+    "regional_variations": [],
     "commonly_confused_with": ["ghormeh_sabzi"]
   },
   {
     "id": "bademjan",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_stews",
     "name_fa": "خورش بادمجان",
     "name_en": "Bademjan",
     "alternative_names": ["Khoresh Bademjan", "Eggplant Stew"],
@@ -134,11 +158,17 @@
       "onion",
       "oil"
     ],
+    "cooking_methods": ["simmered", "stewed", "fried then stewed"],
+    "regional_variations": [
+      "may include green peppers or ghooreh"
+    ],
     "commonly_confused_with": ["gheymeh"]
   },
   {
     "id": "chelow",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
     "name_fa": "چلو",
     "name_en": "Chelow",
     "alternative_names": ["Persian white rice", "steamed rice", "white rice"],
@@ -150,11 +180,15 @@
       "plain white rice without mixed inclusions"
     ],
     "typical_ingredients": ["rice", "salt", "oil or butter"],
+    "cooking_methods": ["steamed", "drained and steamed"],
+    "regional_variations": [],
     "commonly_confused_with": ["saffron_rice", "zereshk_polo", "chelow_saffron"]
   },
   {
     "id": "saffron_rice",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
     "name_fa": "برنج زعفرانی",
     "name_en": "Saffron rice",
     "alternative_names": [
@@ -172,11 +206,15 @@
       "not shredded cheese"
     ],
     "typical_ingredients": ["rice", "saffron", "butter or oil"],
+    "cooking_methods": ["steamed"],
+    "regional_variations": [],
     "commonly_confused_with": ["zereshk_polo", "chelow", "chelow_saffron"]
   },
   {
     "id": "chelow_saffron",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
     "name_fa": "چلو زعفرانی",
     "name_en": "Chelow with saffron rice",
     "alternative_names": [
@@ -192,14 +230,18 @@
       "not Zereshk Polo unless barberries are visible"
     ],
     "typical_ingredients": ["rice", "saffron", "butter or oil"],
+    "cooking_methods": ["steamed", "layered"],
+    "regional_variations": [],
     "commonly_confused_with": ["zereshk_polo", "chelow", "saffron_rice"]
   },
   {
     "id": "zereshk_polo",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
     "name_fa": "زرشک پلو",
     "name_en": "Zereshk Polo",
-    "alternative_names": ["Barberry rice"],
+    "alternative_names": ["Barberry rice", "Zereshk Polow"],
     "visual_characteristics": [
       "rice with distinct red barberries",
       "often saffron-colored rice"
@@ -215,14 +257,20 @@
       "butter or oil",
       "sugar"
     ],
+    "cooking_methods": ["steamed", "mixed"],
+    "regional_variations": [
+      "often served with chicken"
+    ],
     "commonly_confused_with": ["saffron_rice", "chelow", "chelow_saffron"]
   },
   {
     "id": "baghali_polo",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
     "name_fa": "باقالی پلو",
     "name_en": "Baghali Polo",
-    "alternative_names": ["Dill and fava bean rice"],
+    "alternative_names": ["Dill and fava bean rice", "Baghali Polow"],
     "visual_characteristics": [
       "rice mixed with dill",
       "broad beans or fava beans visible"
@@ -231,14 +279,20 @@
       "green dill flecks and beans in the rice"
     ],
     "typical_ingredients": ["rice", "dill", "broad beans", "oil"],
-    "commonly_confused_with": ["chelow", "adas_polo"]
+    "cooking_methods": ["steamed", "mixed"],
+    "regional_variations": [
+      "commonly served with lamb shank"
+    ],
+    "commonly_confused_with": ["chelow", "adas_polo", "sabzi_polo"]
   },
   {
     "id": "adas_polo",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
     "name_fa": "عدس پلو",
     "name_en": "Adas Polo",
-    "alternative_names": ["Lentil rice"],
+    "alternative_names": ["Lentil rice", "Adas Polow"],
     "visual_characteristics": [
       "rice mixed with brown or green lentils",
       "often raisins or dates"
@@ -247,11 +301,414 @@
       "lentils mixed through the rice"
     ],
     "typical_ingredients": ["rice", "lentils", "onion", "oil", "raisins"],
+    "cooking_methods": ["steamed", "mixed"],
+    "regional_variations": [],
+    "commonly_confused_with": ["baghali_polo", "loobia_polo", "chelow"]
+  },
+  {
+    "id": "tahchin",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
+    "name_fa": "ته چین",
+    "name_en": "Tahchin",
+    "alternative_names": ["Persian rice cake", "Saffron rice cake", "Tahchin Morgh"],
+    "visual_characteristics": [
+      "dense molded saffron-yellow rice",
+      "crispy golden crust",
+      "often chicken or yogurt filling inside"
+    ],
+    "distinguishing_characteristics": [
+      "cake-like molded shape with tahdig crust",
+      "not loose plated chelow"
+    ],
+    "typical_ingredients": [
+      "rice",
+      "yogurt",
+      "egg",
+      "saffron",
+      "chicken or meat",
+      "oil or butter"
+    ],
+    "cooking_methods": ["baked", "steamed in mold"],
+    "regional_variations": [
+      "chicken tahchin is most common"
+    ],
+    "commonly_confused_with": ["chelow_saffron", "tahdig"]
+  },
+  {
+    "id": "loobia_polo",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
+    "name_fa": "لوبیا پلو",
+    "name_en": "Loobia Polo",
+    "alternative_names": ["Green bean rice", "Lubia Polo", "Loobia Polow"],
+    "visual_characteristics": [
+      "rice mixed with cut green beans",
+      "tomato-orange tint",
+      "often ground meat mixed in"
+    ],
+    "distinguishing_characteristics": [
+      "visible green bean pieces in tomato-seasoned rice"
+    ],
+    "typical_ingredients": [
+      "rice",
+      "green beans",
+      "ground meat",
+      "tomato paste",
+      "onion",
+      "oil"
+    ],
+    "cooking_methods": ["steamed", "mixed"],
+    "regional_variations": [],
+    "commonly_confused_with": ["adas_polo", "chelow"]
+  },
+  {
+    "id": "sabzi_polo",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
+    "name_fa": "سبزی پلو",
+    "name_en": "Sabzi Polo",
+    "alternative_names": ["Herb rice", "Sabzi Polow"],
+    "visual_characteristics": [
+      "rice densely flecked with mixed green herbs",
+      "often served with fish"
+    ],
+    "distinguishing_characteristics": [
+      "heavy mixed-herb flecks without fava beans"
+    ],
+    "typical_ingredients": [
+      "rice",
+      "parsley",
+      "cilantro",
+      "dill",
+      "chives or leek",
+      "oil"
+    ],
+    "cooking_methods": ["steamed", "mixed"],
+    "regional_variations": [
+      "Nowruz tradition with fish"
+    ],
     "commonly_confused_with": ["baghali_polo", "chelow"]
+  },
+  {
+    "id": "albaloo_polo",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
+    "name_fa": "آلبالو پلو",
+    "name_en": "Albaloo Polo",
+    "alternative_names": ["Sour cherry rice", "Albaloo Polow"],
+    "visual_characteristics": [
+      "rice mixed with dark red sour cherries",
+      "often sweet-savory glaze"
+    ],
+    "distinguishing_characteristics": [
+      "dark cherries distinct from barberries"
+    ],
+    "typical_ingredients": [
+      "rice",
+      "sour cherries",
+      "sugar",
+      "saffron",
+      "oil or butter"
+    ],
+    "cooking_methods": ["steamed", "mixed"],
+    "regional_variations": [],
+    "commonly_confused_with": ["zereshk_polo"]
+  },
+  {
+    "id": "tahdig",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "rice_dishes",
+    "name_fa": "ته دیگ",
+    "name_en": "Tahdig",
+    "alternative_names": ["Crispy rice", "Persian rice crust", "Tahdig rice"],
+    "visual_characteristics": [
+      "golden crispy rice slab or shards",
+      "may include potato or bread crust"
+    ],
+    "distinguishing_characteristics": [
+      "crispy browned crust separate from soft rice"
+    ],
+    "typical_ingredients": ["rice", "oil or butter", "optional potato or bread"],
+    "cooking_methods": ["fried crust", "steamed with crust"],
+    "regional_variations": [
+      "potato tahdig and bread tahdig are common variants"
+    ],
+    "commonly_confused_with": ["tahchin", "chelow"]
+  },
+  {
+    "id": "koobideh",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "kebabs",
+    "name_fa": "کباب کوبیده",
+    "name_en": "Koobideh",
+    "alternative_names": ["Kabab Koobideh", "Kubideh", "Ground meat kebab"],
+    "visual_characteristics": [
+      "long ground-meat kebab skewers",
+      "ridged surface from skewer pressing",
+      "browned grilled exterior"
+    ],
+    "distinguishing_characteristics": [
+      "ground meat texture, not whole-muscle strips"
+    ],
+    "typical_ingredients": ["ground lamb or beef", "onion", "salt", "pepper"],
+    "cooking_methods": ["grilled", "charcoal grilled"],
+    "regional_variations": [],
+    "commonly_confused_with": ["barg", "chenjeh"]
+  },
+  {
+    "id": "joojeh_kabab",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "kebabs",
+    "name_fa": "جوجه کباب",
+    "name_en": "Joojeh Kabab",
+    "alternative_names": ["Jujeh Kabab", "Chicken kebab", "Saffron chicken kebab"],
+    "visual_characteristics": [
+      "chicken pieces on skewers",
+      "yellow saffron marinade tint",
+      "often with grilled tomato"
+    ],
+    "distinguishing_characteristics": [
+      "poultry pieces with saffron-yellow color"
+    ],
+    "typical_ingredients": [
+      "chicken",
+      "saffron",
+      "lemon or onion juice",
+      "oil",
+      "yogurt optional"
+    ],
+    "cooking_methods": ["grilled", "charcoal grilled"],
+    "regional_variations": [],
+    "commonly_confused_with": ["barg", "chenjeh"]
+  },
+  {
+    "id": "barg",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "kebabs",
+    "name_fa": "کباب برگ",
+    "name_en": "Barg",
+    "alternative_names": ["Kabab Barg", "Filet kebab"],
+    "visual_characteristics": [
+      "flat whole-muscle meat strips on skewers",
+      "smooth grilled surface"
+    ],
+    "distinguishing_characteristics": [
+      "sliced fillet strips, not ground koobideh"
+    ],
+    "typical_ingredients": ["beef or lamb fillet", "onion", "oil", "saffron optional"],
+    "cooking_methods": ["grilled", "charcoal grilled"],
+    "regional_variations": [],
+    "commonly_confused_with": ["koobideh", "chenjeh"]
+  },
+  {
+    "id": "chenjeh",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "kebabs",
+    "name_fa": "چنجه",
+    "name_en": "Chenjeh",
+    "alternative_names": ["Kabab Chenjeh", "Chunk kebab"],
+    "visual_characteristics": [
+      "cubed meat chunks on skewers",
+      "grilled browned exterior"
+    ],
+    "distinguishing_characteristics": [
+      "meat cubes larger than koobideh paste"
+    ],
+    "typical_ingredients": ["lamb or beef chunks", "onion", "oil"],
+    "cooking_methods": ["grilled", "charcoal grilled"],
+    "regional_variations": [],
+    "commonly_confused_with": ["barg", "koobideh"]
+  },
+  {
+    "id": "ash_reshteh",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "soups_and_ash",
+    "name_fa": "آش رشته",
+    "name_en": "Ash Reshteh",
+    "alternative_names": ["Ash-e Reshteh", "Noodle ash", "Persian noodle soup"],
+    "visual_characteristics": [
+      "thick herb and bean soup",
+      "visible noodles",
+      "often kashk swirl and fried onion on top"
+    ],
+    "distinguishing_characteristics": [
+      "noodles plus legumes in herb broth; thicker than clear soup"
+    ],
+    "typical_ingredients": [
+      "reshteh noodles",
+      "beans",
+      "herbs",
+      "onion",
+      "kashk",
+      "oil"
+    ],
+    "cooking_methods": ["simmered"],
+    "regional_variations": [
+      "toppings and bean mix vary"
+    ],
+    "commonly_confused_with": ["abgoosht", "ghormeh_sabzi"]
+  },
+  {
+    "id": "abgoosht",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "soups_and_ash",
+    "name_fa": "آبگوشت",
+    "name_en": "Abgoosht",
+    "alternative_names": ["Dizi", "Persian lamb broth stew"],
+    "visual_characteristics": [
+      "brothy meat and chickpea stew",
+      "often potato and tomato",
+      "may be shown in stone dizi pot"
+    ],
+    "distinguishing_characteristics": [
+      "broth-forward with chickpeas; not herb ash"
+    ],
+    "typical_ingredients": [
+      "lamb",
+      "chickpeas",
+      "potato",
+      "tomato",
+      "onion",
+      "dried lime"
+    ],
+    "cooking_methods": ["simmered", "slow cooked"],
+    "regional_variations": [
+      "served as broth plus goosht koobideh mash"
+    ],
+    "commonly_confused_with": ["ash_reshteh", "gheymeh"]
+  },
+  {
+    "id": "kuku_sabzi",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_appetizers_and_sides",
+    "name_fa": "کوکو سبزی",
+    "name_en": "Kuku Sabzi",
+    "alternative_names": ["Herb frittata", "Persian herb kuku"],
+    "visual_characteristics": [
+      "dense green herb egg cake",
+      "sliced wedges",
+      "often walnut or barberry flecks"
+    ],
+    "distinguishing_characteristics": [
+      "egg-bound herb cake, not loose herb stew"
+    ],
+    "typical_ingredients": [
+      "eggs",
+      "parsley",
+      "cilantro",
+      "dill",
+      "fenugreek",
+      "walnut optional",
+      "oil"
+    ],
+    "cooking_methods": ["pan fried", "baked"],
+    "regional_variations": [],
+    "commonly_confused_with": ["kotlet", "mirza_ghasemi"]
+  },
+  {
+    "id": "mirza_ghasemi",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_appetizers_and_sides",
+    "name_fa": "میرزا قاسمی",
+    "name_en": "Mirza Ghasemi",
+    "alternative_names": ["Mirza Qasemi", "Smoky eggplant tomato dip"],
+    "visual_characteristics": [
+      "mashed smoky eggplant",
+      "tomato-red color",
+      "visible garlic and scrambled egg"
+    ],
+    "distinguishing_characteristics": [
+      "Northern Iranian eggplant mash with egg; not kashk bademjan"
+    ],
+    "typical_ingredients": [
+      "eggplant",
+      "tomato",
+      "garlic",
+      "egg",
+      "oil"
+    ],
+    "cooking_methods": ["grilled then sauteed"],
+    "regional_variations": [
+      "Gilan specialty"
+    ],
+    "commonly_confused_with": ["kashk_bademjan", "bademjan"]
+  },
+  {
+    "id": "kashk_bademjan",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_appetizers_and_sides",
+    "name_fa": "کشک بادمجان",
+    "name_en": "Kashk Bademjan",
+    "alternative_names": ["Kashke Bademjan", "Eggplant with whey"],
+    "visual_characteristics": [
+      "mashed fried eggplant",
+      "beige kashk drizzle",
+      "fried onion and mint oil garnish"
+    ],
+    "distinguishing_characteristics": [
+      "kashk topping distinguishes from mirza ghasemi"
+    ],
+    "typical_ingredients": [
+      "eggplant",
+      "kashk",
+      "onion",
+      "garlic",
+      "mint",
+      "oil",
+      "walnut optional"
+    ],
+    "cooking_methods": ["fried", "sauteed"],
+    "regional_variations": [],
+    "commonly_confused_with": ["mirza_ghasemi", "bademjan"]
+  },
+  {
+    "id": "kotlet",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_appetizers_and_sides",
+    "name_fa": "کتلت",
+    "name_en": "Kotlet",
+    "alternative_names": ["Persian cutlet", "Meat and potato patty"],
+    "visual_characteristics": [
+      "oval pan-fried patties",
+      "brown crisp exterior",
+      "meat and potato mixture"
+    ],
+    "distinguishing_characteristics": [
+      "individual fried patties, not kebab skewers"
+    ],
+    "typical_ingredients": [
+      "ground meat",
+      "potato",
+      "egg",
+      "onion",
+      "breadcrumbs or flour",
+      "oil"
+    ],
+    "cooking_methods": ["pan fried"],
+    "regional_variations": [],
+    "commonly_confused_with": ["koobideh", "kuku_sabzi"]
   },
   {
     "id": "salad_shirazi",
     "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_appetizers_and_sides",
     "name_fa": "سالاد شیرازی",
     "name_en": "Salad Shirazi",
     "alternative_names": ["Shirazi salad"],
@@ -272,11 +729,175 @@
       "salt",
       "dried mint"
     ],
+    "cooking_methods": ["raw mixed"],
+    "regional_variations": [],
+    "commonly_confused_with": []
+  },
+  {
+    "id": "mast_o_khiar",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_appetizers_and_sides",
+    "name_fa": "ماست و خیار",
+    "name_en": "Mast-o Khiar",
+    "alternative_names": ["Yogurt with cucumber", "Mast o Khiar"],
+    "visual_characteristics": [
+      "white yogurt base",
+      "diced cucumber",
+      "often dried mint and rose petals"
+    ],
+    "distinguishing_characteristics": [
+      "yogurt salad, not Shirazi vegetable dice alone"
+    ],
+    "typical_ingredients": [
+      "yogurt",
+      "cucumber",
+      "dried mint",
+      "salt",
+      "garlic optional"
+    ],
+    "cooking_methods": ["raw mixed"],
+    "regional_variations": [],
+    "commonly_confused_with": ["salad_shirazi"]
+  },
+  {
+    "id": "sabzi_khordan",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_appetizers_and_sides",
+    "name_fa": "سبزی خوردن",
+    "name_en": "Sabzi Khordan",
+    "alternative_names": ["Fresh herb platter", "Persian herb plate"],
+    "visual_characteristics": [
+      "assortment of fresh whole herbs",
+      "often radish, basil, mint, parsley, green onion"
+    ],
+    "distinguishing_characteristics": [
+      "raw whole herbs as a side platter"
+    ],
+    "typical_ingredients": [
+      "basil",
+      "mint",
+      "parsley",
+      "cilantro",
+      "radish",
+      "green onion"
+    ],
+    "cooking_methods": ["raw"],
+    "regional_variations": [],
+    "commonly_confused_with": []
+  },
+  {
+    "id": "noon_panir_sabzi",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_breakfast",
+    "name_fa": "نان و پنیر و سبزی",
+    "name_en": "Noon Panir Sabzi",
+    "alternative_names": [
+      "Bread cheese herbs",
+      "Persian breakfast platter",
+      "Nan o Panir o Sabzi"
+    ],
+    "visual_characteristics": [
+      "flatbread with white cheese",
+      "fresh herbs and walnut or cucumber"
+    ],
+    "distinguishing_characteristics": [
+      "breakfast assembly of bread, cheese, and herbs"
+    ],
+    "typical_ingredients": [
+      "flatbread",
+      "feta or Persian white cheese",
+      "fresh herbs",
+      "walnut",
+      "cucumber optional"
+    ],
+    "cooking_methods": ["assembled raw"],
+    "regional_variations": [
+      "bread type varies: sangak, barbari, lavash"
+    ],
+    "commonly_confused_with": ["sabzi_khordan"]
+  },
+  {
+    "id": "omelet_gojeh",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_breakfast",
+    "name_fa": "املت گوجه",
+    "name_en": "Omelet Gojeh",
+    "alternative_names": ["Tomato omelette", "Persian tomato omelet"],
+    "visual_characteristics": [
+      "scrambled or set eggs with tomato",
+      "red tomato pieces in yellow egg"
+    ],
+    "distinguishing_characteristics": [
+      "tomato-forward breakfast eggs, not kuku sabzi"
+    ],
+    "typical_ingredients": ["egg", "tomato", "onion optional", "oil"],
+    "cooking_methods": ["fried", "scrambled"],
+    "regional_variations": [],
+    "commonly_confused_with": ["kuku_sabzi"]
+  },
+  {
+    "id": "halim",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_breakfast",
+    "name_fa": "حلیم",
+    "name_en": "Halim",
+    "alternative_names": ["Haleem", "Wheat and meat porridge"],
+    "visual_characteristics": [
+      "thick beige porridge",
+      "often butter and cinnamon or sugar on top"
+    ],
+    "distinguishing_characteristics": [
+      "smooth wheat porridge texture"
+    ],
+    "typical_ingredients": [
+      "wheat",
+      "meat or turkey",
+      "butter",
+      "cinnamon",
+      "sugar optional"
+    ],
+    "cooking_methods": ["slow cooked", "pureed"],
+    "regional_variations": [],
+    "commonly_confused_with": ["ash_reshteh"]
+  },
+  {
+    "id": "dolmeh",
+    "kind": "dish",
+    "cuisine": "Persian",
+    "category": "persian_appetizers_and_sides",
+    "name_fa": "دلمه",
+    "name_en": "Dolmeh",
+    "alternative_names": ["Dolma", "Stuffed grape leaves", "Stuffed vegetables"],
+    "visual_characteristics": [
+      "stuffed grape leaves or stuffed peppers/eggplant",
+      "rice and herb filling"
+    ],
+    "distinguishing_characteristics": [
+      "wrapped or stuffed vegetable parcels"
+    ],
+    "typical_ingredients": [
+      "grape leaves or vegetables",
+      "rice",
+      "herbs",
+      "meat optional",
+      "onion"
+    ],
+    "cooking_methods": ["stuffed", "simmered"],
+    "regional_variations": [
+      "leaf vs vegetable dolmeh variants"
+    ],
     "commonly_confused_with": []
   },
   {
     "id": "dill",
     "kind": "garnish",
+    "cuisine": "Persian",
+    "category": "garnishes",
     "name_fa": "شوید",
     "name_en": "Dill",
     "alternative_names": [
@@ -290,22 +911,30 @@
       "do not confuse with green onion (پیازچه)"
     ],
     "typical_ingredients": ["dill"],
+    "cooking_methods": ["raw garnish"],
+    "regional_variations": [],
     "commonly_confused_with": ["green_onion"]
   },
   {
     "id": "radish",
     "kind": "garnish",
+    "cuisine": "Persian",
+    "category": "garnishes",
     "name_fa": "تربچه",
     "name_en": "Radish",
     "alternative_names": ["radishes", "sliced radish", "fresh radish"],
     "visual_characteristics": ["red and white radish pieces"],
     "distinguishing_characteristics": [],
     "typical_ingredients": ["radish"],
+    "cooking_methods": ["raw garnish"],
+    "regional_variations": [],
     "commonly_confused_with": ["radish_flower"]
   },
   {
     "id": "radish_flower",
     "kind": "garnish",
+    "cuisine": "Persian",
+    "category": "garnishes",
     "name_fa": "تربچه گل‌آرایی‌شده",
     "name_en": "Radish flower garnish",
     "alternative_names": [
@@ -321,11 +950,15 @@
     "visual_characteristics": ["radish carved into a flower shape"],
     "distinguishing_characteristics": [],
     "typical_ingredients": ["radish"],
+    "cooking_methods": ["carved raw"],
+    "regional_variations": [],
     "commonly_confused_with": ["radish"]
   },
   {
     "id": "green_onion",
     "kind": "garnish",
+    "cuisine": "Persian",
+    "category": "garnishes",
     "name_fa": "پیازچه",
     "name_en": "Green onion",
     "alternative_names": ["scallion", "spring onion", "پیاز سبز"],
@@ -334,55 +967,75 @@
       "not dill; Persian name is پیازچه"
     ],
     "typical_ingredients": ["green onion"],
+    "cooking_methods": ["raw garnish"],
+    "regional_variations": [],
     "commonly_confused_with": ["dill"]
   },
   {
     "id": "mint",
     "kind": "herb",
+    "cuisine": "Persian",
+    "category": "herbs",
     "name_fa": "نعناع",
     "name_en": "Mint",
     "alternative_names": ["fresh mint", "mint garnish"],
     "visual_characteristics": ["broad mint leaves"],
     "distinguishing_characteristics": [],
     "typical_ingredients": ["mint"],
+    "cooking_methods": ["raw"],
+    "regional_variations": [],
     "commonly_confused_with": []
   },
   {
     "id": "parsley",
     "kind": "herb",
+    "cuisine": "Persian",
+    "category": "herbs",
     "name_fa": "جعفری",
     "name_en": "Parsley",
     "alternative_names": ["fresh parsley", "parsley garnish"],
     "visual_characteristics": ["curly or flat parsley leaves"],
     "distinguishing_characteristics": [],
     "typical_ingredients": ["parsley"],
+    "cooking_methods": ["raw"],
+    "regional_variations": [],
     "commonly_confused_with": ["cilantro"]
   },
   {
     "id": "basil",
     "kind": "herb",
+    "cuisine": "Persian",
+    "category": "herbs",
     "name_fa": "ریحان",
     "name_en": "Basil",
     "alternative_names": ["fresh basil", "basil garnish"],
     "visual_characteristics": ["broad basil leaves"],
     "distinguishing_characteristics": [],
     "typical_ingredients": ["basil"],
+    "cooking_methods": ["raw"],
+    "regional_variations": [],
     "commonly_confused_with": []
   },
   {
     "id": "cilantro",
     "kind": "herb",
+    "cuisine": "Persian",
+    "category": "herbs",
     "name_fa": "گشنیز",
     "name_en": "Cilantro",
     "alternative_names": ["coriander leaves", "fresh cilantro"],
     "visual_characteristics": ["delicate cilantro leaves"],
     "distinguishing_characteristics": [],
     "typical_ingredients": ["cilantro"],
+    "cooking_methods": ["raw"],
+    "regional_variations": [],
     "commonly_confused_with": ["parsley"]
   },
   {
     "id": "dried_persian_lime",
     "kind": "ingredient",
+    "cuisine": "Persian",
+    "category": "ingredients",
     "name_fa": "لیمو عمانی",
     "name_en": "Dried Persian lime",
     "alternative_names": [
@@ -395,6 +1048,8 @@
       "may look like an egg; do not assume without context"
     ],
     "typical_ingredients": ["dried Persian lime"],
+    "cooking_methods": ["simmered whole"],
+    "regional_variations": [],
     "commonly_confused_with": []
   }
 ]

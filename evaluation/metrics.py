@@ -408,6 +408,7 @@ def evaluate_reliability(
     error: str | None,
     schema_valid: bool | None,
     timed_out: bool = False,
+    diagnostics: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Output reliability signals for one prediction attempt."""
     semantic_warnings = []
@@ -415,6 +416,19 @@ def evaluate_reliability(
         semantic_warnings = list(metrics.get("semantic_warnings") or [])
 
     invalid_alts: list[str] = []
+    if diagnostics:
+        for row in diagnostics.get("rejected_alternative_names") or []:
+            if isinstance(row, dict):
+                item = row.get("item") or ""
+                alias = row.get("alias") or ""
+                reason = row.get("reason") or "rejected"
+                invalid_alts.append(f"{item}: {alias} ({reason})")
+            else:
+                invalid_alts.append(str(row))
+    elif metrics:
+        for value in metrics.get("rejected_alternative_names") or []:
+            invalid_alts.append(str(value))
+
     persian_consistency_issues: list[str] = []
     if recognition:
         for item in recognition.get("items") or []:
@@ -435,6 +449,7 @@ def evaluate_reliability(
         "semantic_warning_count": len(semantic_warnings),
         "semantic_warnings": semantic_warnings,
         "invalid_alternative_names": invalid_alts,
+        "invalid_alternative_name_count": len(invalid_alts),
         "persian_translation_issues": persian_consistency_issues,
     }
 
@@ -475,6 +490,7 @@ def evaluate_prediction(
     schema_valid: bool | None = None,
     timed_out: bool = False,
     label: str = "normalized",
+    diagnostics: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Score one recognition payload against one annotation."""
     if recognition is None:
@@ -493,6 +509,7 @@ def evaluate_prediction(
                 error=error,
                 schema_valid=schema_valid,
                 timed_out=timed_out,
+                diagnostics=diagnostics,
             ),
             "performance": evaluate_performance(metrics),
         }
@@ -512,6 +529,7 @@ def evaluate_prediction(
             error=error,
             schema_valid=schema_valid,
             timed_out=timed_out,
+            diagnostics=diagnostics,
         ),
         "performance": evaluate_performance(metrics),
     }
