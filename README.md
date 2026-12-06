@@ -5,8 +5,9 @@ Local meal-photo analysis: identify Iranian and international dishes with Qwen3-
 ## Architecture
 
 1. **Recognition** — `qwen_vision.py` sends a resized meal photo to a local Ollama vision model (`qwen3-vl:4b-instruct` by default) and returns structured JSON (Persian + English names, visible vs inferred ingredients, cooking method, uncertainties).
-2. **Nutrition** — `caloriek.py` runs [CalorieK](https://huggingface.co/Dralkh/CalorieK) (SigLIP2 + nutrition head) for whole-image calorie and macronutrient estimates.
-3. **Validation** — `main.py` cross-checks predicted calories against macros (`4P + 4C + 9F`). Recognition also applies lightweight semantic warnings (duplicates, Zereshk Polo without barberries, contradictory claims).
+2. **Normalization** — `food_normalizer.py` applies deterministic post-processing: canonical bilingual names, visible/inferred ingredient cleanup, cooking-method cleanup, and evidence-based uncertainties. No extra model calls.
+3. **Nutrition** — `caloriek.py` runs [CalorieK](https://huggingface.co/Dralkh/CalorieK) (SigLIP2 + nutrition head) for whole-image calorie and macronutrient estimates.
+4. **Validation** — `main.py` cross-checks predicted calories against macros (`4P + 4C + 9F`). Recognition also applies lightweight semantic warnings (duplicates, Zereshk Polo without barberries, contradictory claims).
 
 Prompt text and Persian dish knowledge live outside the Python module:
 
@@ -14,6 +15,7 @@ Prompt text and Persian dish knowledge live outside the Python module:
 persian-food-ai/
 ├── main.py
 ├── qwen_vision.py
+├── food_normalizer.py
 ├── caloriek.py
 ├── benchmark_vision.py
 ├── prompts/
@@ -22,8 +24,10 @@ persian-food-ai/
 │   └── persian_foods.json
 ├── tests/
 │   ├── images/
+│   ├── fixtures/
 │   ├── ground_truth.json
-│   └── test_vision.py
+│   ├── test_vision.py
+│   └── test_normalizer.py
 ├── benchmarks/
 ├── meal.jpg
 └── README.md
@@ -65,6 +69,8 @@ Recognition settings are controlled by environment variables:
 | `VISION_KEEP_ALIVE` | `5m` | How long Ollama keeps the model loaded |
 | `VISION_TIMEOUT` | `180` | Request timeout (seconds) |
 | `VISION_STREAM` | `true` | Stream tokens to stderr |
+| `VISION_DIAGNOSTICS` | `false` | Emit raw vs normalized diagnostics to stderr |
+| `VISION_DIAGNOSTICS_PATH` | _(empty)_ | Optional path for a diagnostics JSON file |
 
 Invalid values raise a clear configuration error.
 
@@ -82,12 +88,37 @@ python main.py meal.jpg --device mps
 
 ```bash
 python qwen_vision.py meal.jpg
+python qwen_vision.py meal.jpg --diagnostics
 
 VISION_MODEL=qwen3-vl:4b-instruct \
-python -u qwen_vision.py meal.jpg > result_4b_v2.json
+python -u qwen_vision.py meal.jpg > result_4b_v3.json
 ```
 
 Live model output streams to stderr; final JSON goes to stdout.
+
+### Normalize an existing recognition JSON
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+from food_normalizer import normalize_recognition
+
+raw = json.loads(Path("result_4b_v2.json").read_text(encoding="utf-8"))
+Path("result_4b_v2_normalized.json").write_text(
+    json.dumps(normalize_recognition(raw), indent=2, ensure_ascii=False),
+    encoding="utf-8",
+)
+PY
+```
+
+## Normalization behavior
+
+- **Canonical names** — exact alias matching against `knowledge/persian_foods.json` (case-insensitive). Fixes unambiguous Persian translations such as Dill → شوید. Unknown/international names are left unchanged.
+- **Ingredient lists** — moves explicitly inferred/uncertain entries out of `visible_ingredients`, preserves absence/negation statements, and removes conservative duplicates.
+- **Uncertainties** — generated from inferred ingredients, unknown meat species, and weak cooking methods. Distinct from semantic validation warnings.
+- **Cooking methods** — presentation phrases such as "garnished after serving" become `unknown`.
+- **Idempotent** — running normalization twice yields the same result and does not mutate the input.
 
 ### Nutrition only
 
@@ -147,7 +178,7 @@ Ground truth in `tests/ground_truth.json` is used **only for evaluation**, never
 Unit tests mock Ollama and do not load the vision model:
 
 ```bash
-python -m unittest tests.test_vision -v
+python -m unittest tests.test_vision tests.test_normalizer -v
 ```
 
 ## Output

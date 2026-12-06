@@ -1,9 +1,16 @@
 [
   {
     "id": "ghormeh_sabzi",
+    "kind": "dish",
     "name_fa": "قرمه سبزی",
     "name_en": "Ghormeh Sabzi",
-    "alternative_names": ["Khoresh Ghormeh Sabzi", "Qormeh Sabzi"],
+    "alternative_names": [
+      "Khoresh Ghormeh Sabzi",
+      "Qormeh Sabzi",
+      "Ghormeh Sabzi stew",
+      "Khoresh-e Ghormeh Sabzi",
+      "خورش قرمه سبزی"
+    ],
     "visual_characteristics": [
       "dark green to dark brown herb stew",
       "visible kidney beans",
@@ -30,9 +37,10 @@
   },
   {
     "id": "gheymeh",
+    "kind": "dish",
     "name_fa": "قیمه",
     "name_en": "Gheymeh",
-    "alternative_names": ["Khoresh Gheymeh", "Gheimeh"],
+    "alternative_names": ["Khoresh Gheymeh", "Gheimeh", "خورش قیمه"],
     "visual_characteristics": [
       "tomato-based orange-red stew",
       "yellow split peas",
@@ -57,9 +65,10 @@
   },
   {
     "id": "fesenjan",
+    "kind": "dish",
     "name_fa": "فسنجان",
     "name_en": "Fesenjan",
-    "alternative_names": ["Khoresh Fesenjan", "Fesenjoon"],
+    "alternative_names": ["Khoresh Fesenjan", "Fesenjoon", "خورش فسنجان"],
     "visual_characteristics": [
       "thick dark brown stew",
       "smooth walnut texture",
@@ -81,6 +90,7 @@
   },
   {
     "id": "karafs",
+    "kind": "dish",
     "name_fa": "خورش کرفس",
     "name_en": "Karafs",
     "alternative_names": ["Khoresh Karafs", "Celery Stew"],
@@ -105,6 +115,7 @@
   },
   {
     "id": "bademjan",
+    "kind": "dish",
     "name_fa": "خورش بادمجان",
     "name_en": "Bademjan",
     "alternative_names": ["Khoresh Bademjan", "Eggplant Stew"],
@@ -127,9 +138,10 @@
   },
   {
     "id": "chelow",
+    "kind": "dish",
     "name_fa": "چلو",
     "name_en": "Chelow",
-    "alternative_names": ["Persian white rice", "steamed rice"],
+    "alternative_names": ["Persian white rice", "steamed rice", "white rice"],
     "visual_characteristics": [
       "cooked white long-grain rice",
       "often mounded"
@@ -138,13 +150,18 @@
       "plain white rice without mixed inclusions"
     ],
     "typical_ingredients": ["rice", "salt", "oil or butter"],
-    "commonly_confused_with": ["saffron_rice", "zereshk_polo"]
+    "commonly_confused_with": ["saffron_rice", "zereshk_polo", "chelow_saffron"]
   },
   {
     "id": "saffron_rice",
+    "kind": "dish",
     "name_fa": "برنج زعفرانی",
     "name_en": "Saffron rice",
-    "alternative_names": ["Tahdig saffron top", "yellow rice topping"],
+    "alternative_names": [
+      "Tahdig saffron top",
+      "yellow rice topping",
+      "saffron-colored rice"
+    ],
     "visual_characteristics": [
       "yellow or orange-colored rice grains",
       "often layered on white rice"
@@ -155,10 +172,31 @@
       "not shredded cheese"
     ],
     "typical_ingredients": ["rice", "saffron", "butter or oil"],
-    "commonly_confused_with": ["zereshk_polo", "chelow"]
+    "commonly_confused_with": ["zereshk_polo", "chelow", "chelow_saffron"]
+  },
+  {
+    "id": "chelow_saffron",
+    "kind": "dish",
+    "name_fa": "چلو زعفرانی",
+    "name_en": "Chelow with saffron rice",
+    "alternative_names": [
+      "Chelow with saffron-colored rice",
+      "Chelow saffron",
+      "white rice with saffron rice"
+    ],
+    "visual_characteristics": [
+      "white long-grain rice topped with yellow or orange rice"
+    ],
+    "distinguishing_characteristics": [
+      "one rice serving with saffron-colored top",
+      "not Zereshk Polo unless barberries are visible"
+    ],
+    "typical_ingredients": ["rice", "saffron", "butter or oil"],
+    "commonly_confused_with": ["zereshk_polo", "chelow", "saffron_rice"]
   },
   {
     "id": "zereshk_polo",
+    "kind": "dish",
     "name_fa": "زرشک پلو",
     "name_en": "Zereshk Polo",
     "alternative_names": ["Barberry rice"],
@@ -177,10 +215,11 @@
       "butter or oil",
       "sugar"
     ],
-    "commonly_confused_with": ["saffron_rice", "chelow"]
+    "commonly_confused_with": ["saffron_rice", "chelow", "chelow_saffron"]
   },
   {
     "id": "baghali_polo",
+    "kind": "dish",
     "name_fa": "باقالی پلو",
     "name_en": "Baghali Polo",
     "alternative_names": ["Dill and fava bean rice"],
@@ -196,6 +235,7 @@
   },
   {
     "id": "adas_polo",
+    "kind": "dish",
     "name_fa": "عدس پلو",
     "name_en": "Adas Polo",
     "alternative_names": ["Lentil rice"],
@@ -211,6 +251,7 @@
   },
   {
     "id": "salad_shirazi",
+    "kind": "dish",
     "name_fa": "سالاد شیرازی",
     "name_en": "Salad Shirazi",
     "alternative_names": ["Shirazi salad"],
@@ -231,6 +272,124 @@
       "salt",
       "dried mint"
     ],
+    "commonly_confused_with": []
+  },
+  {
+    "id": "dill",
+    "kind": "garnish",
+    "name_fa": "شوید",
+    "name_en": "Dill",
+    "alternative_names": [
+      "Dill garnish",
+      "fresh dill",
+      "dill sprigs",
+      "fresh dill sprigs"
+    ],
+    "visual_characteristics": ["feathery green herb sprigs"],
+    "distinguishing_characteristics": [
+      "do not confuse with green onion (پیازچه)"
+    ],
+    "typical_ingredients": ["dill"],
+    "commonly_confused_with": ["green_onion"]
+  },
+  {
+    "id": "radish",
+    "kind": "garnish",
+    "name_fa": "تربچه",
+    "name_en": "Radish",
+    "alternative_names": ["radishes", "sliced radish"],
+    "visual_characteristics": ["red and white radish pieces"],
+    "distinguishing_characteristics": [],
+    "typical_ingredients": ["radish"],
+    "commonly_confused_with": ["radish_flower"]
+  },
+  {
+    "id": "radish_flower",
+    "kind": "garnish",
+    "name_fa": "تربچه گل‌آرایی‌شده",
+    "name_en": "Radish flower garnish",
+    "alternative_names": [
+      "radish flower",
+      "carved radish",
+      "radish carved into a flower shape"
+    ],
+    "visual_characteristics": ["radish carved into a flower shape"],
+    "distinguishing_characteristics": [],
+    "typical_ingredients": ["radish"],
+    "commonly_confused_with": ["radish"]
+  },
+  {
+    "id": "green_onion",
+    "kind": "garnish",
+    "name_fa": "پیازچه",
+    "name_en": "Green onion",
+    "alternative_names": ["scallion", "spring onion", "پیاز سبز"],
+    "visual_characteristics": ["long green onion stalks"],
+    "distinguishing_characteristics": [
+      "not dill; Persian name is پیازچه"
+    ],
+    "typical_ingredients": ["green onion"],
+    "commonly_confused_with": ["dill"]
+  },
+  {
+    "id": "mint",
+    "kind": "herb",
+    "name_fa": "نعناع",
+    "name_en": "Mint",
+    "alternative_names": ["fresh mint", "mint garnish"],
+    "visual_characteristics": ["broad mint leaves"],
+    "distinguishing_characteristics": [],
+    "typical_ingredients": ["mint"],
+    "commonly_confused_with": []
+  },
+  {
+    "id": "parsley",
+    "kind": "herb",
+    "name_fa": "جعفری",
+    "name_en": "Parsley",
+    "alternative_names": ["fresh parsley", "parsley garnish"],
+    "visual_characteristics": ["curly or flat parsley leaves"],
+    "distinguishing_characteristics": [],
+    "typical_ingredients": ["parsley"],
+    "commonly_confused_with": ["cilantro"]
+  },
+  {
+    "id": "basil",
+    "kind": "herb",
+    "name_fa": "ریحان",
+    "name_en": "Basil",
+    "alternative_names": ["fresh basil", "basil garnish"],
+    "visual_characteristics": ["broad basil leaves"],
+    "distinguishing_characteristics": [],
+    "typical_ingredients": ["basil"],
+    "commonly_confused_with": []
+  },
+  {
+    "id": "cilantro",
+    "kind": "herb",
+    "name_fa": "گشنیز",
+    "name_en": "Cilantro",
+    "alternative_names": ["coriander leaves", "fresh cilantro"],
+    "visual_characteristics": ["delicate cilantro leaves"],
+    "distinguishing_characteristics": [],
+    "typical_ingredients": ["cilantro"],
+    "commonly_confused_with": ["parsley"]
+  },
+  {
+    "id": "dried_persian_lime",
+    "kind": "ingredient",
+    "name_fa": "لیمو عمانی",
+    "name_en": "Dried Persian lime",
+    "alternative_names": [
+      "dried lime",
+      "limoo amani",
+      "round brown dried lime"
+    ],
+    "visual_characteristics": ["round brown dried lime in stew"],
+    "distinguishing_characteristics": [
+      "may look like an egg; do not assume without context"
+    ],
+    "typical_ingredients": ["dried Persian lime"],
     "commonly_confused_with": []
   }
 ]

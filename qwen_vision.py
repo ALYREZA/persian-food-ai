@@ -16,6 +16,11 @@ import ollama
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, ValidationError
 
+from food_normalizer import (
+    NormalizationDiagnostics,
+    normalize_recognition_with_diagnostics,
+)
+
 
 MODULE_DIR = Path(__file__).resolve().parent
 PROMPT_PATH = MODULE_DIR / "prompts" / "recognition.txt"
@@ -91,14 +96,31 @@ class InferenceMetrics:
     semantic_warnings: list[str] = field(default_factory=list)
     json_valid: bool = False
     item_count: int = 0
+    normalization_seconds: float | None = None
+    vision_seconds: float | None = None
 
 
 _LAST_METRICS: InferenceMetrics | None = None
+_LAST_DIAGNOSTICS: dict[str, Any] | None = None
 
 
 def get_last_metrics() -> InferenceMetrics | None:
     """Return metrics from the most recent recognition call."""
     return _LAST_METRICS
+
+
+def get_last_diagnostics() -> dict[str, Any] | None:
+    """Return raw/normalized diagnostics from the latest run, if enabled."""
+    return _LAST_DIAGNOSTICS
+
+
+def diagnostics_enabled(environ: dict[str, str] | None = None) -> bool:
+    env = os.environ if environ is None else environ
+    value = env.get("VISION_DIAGNOSTICS", "false")
+    try:
+        return _parse_bool(value, "VISION_DIAGNOSTICS")
+    except ConfigError:
+        return False
 
 
 def _parse_bool(value: str, name: str) -> bool:
@@ -221,6 +243,12 @@ def format_persian_knowledge(
 ) -> str:
     """Format knowledge entries into concise prompt bullets."""
     entries = foods if foods is not None else load_persian_foods()
+    # Keep the vision prompt focused on dishes; garnishes/herbs are used
+    # by the deterministic normalizer, not injected into the 4B prompt.
+    entries = [
+        food for food in entries
+        if food.get("kind", "dish") == "dish"
+    ]
     lines: list[str] = []
 
     for food in entries:
@@ -567,12 +595,12 @@ def needs_corrective_inference(
     if structural_error:
         return True
 
+    # Ingredient visible/inferred bleed is handled by food_normalizer.
     significant = (
         "without visible barberry evidence",
         "Multiple rice dishes reported",
         "Duplicate food item detected",
         "Overconfident classification",
-        "Visible ingredient entry looks inferred",
     )
     return any(
         any(marker in warning for marker in significant)
@@ -788,18 +816,123 @@ def _chat_once(
         raise
 
 
+def _apply_normalization(
+    result: FoodRecognition,
+) -> tuple[FoodRecognition, dict[str, Any], NormalizationDiagnostics]:
+    """Normalize, revalidate with Pydantic, and return diagnostics."""
+    raw_payload = result.model_dump()
+    normalized_payload, diagnostics = (
+        normalize_recognition_with_diagnostics(raw_payload)
+    )
+    try:
+        normalized = FoodRecognition.model_validate(normalized_payload)
+    except ValidationError as exc:
+        raise RecognitionError(
+            f"Normalized recognition failed validation: {exc}"
+        ) from exc
+    return normalized, raw_payload, diagnostics
+
+
+def _emit_diagnostics(
+    *,
+    raw_payload: dict[str, Any],
+    normalized_payload: dict[str, Any],
+    diagnostics: NormalizationDiagnostics,
+    semantic_warnings: list[str],
+    metrics: InferenceMetrics,
+    stream_to_stderr: bool,
+) -> dict[str, Any]:
+    payload = {
+        "raw_recognition": raw_payload,
+        "normalized_recognition": normalized_payload,
+        "canonical_name_corrections": (
+            diagnostics.canonical_name_corrections
+        ),
+        "ingredients_moved": diagnostics.ingredients_moved,
+        "duplicates_removed": diagnostics.duplicates_removed,
+        "uncertainties_generated": diagnostics.uncertainties_generated,
+        "cooking_method_changes": diagnostics.cooking_method_changes,
+        "name_disagreement_warnings": (
+            diagnostics.name_disagreement_warnings
+        ),
+        "semantic_validation_warnings": semantic_warnings,
+        "normalization_seconds": diagnostics.duration_seconds,
+        "vision_inference_seconds": metrics.vision_seconds,
+        "total_seconds": metrics.total_seconds,
+    }
+
+    if stream_to_stderr:
+        print(
+            "\nDiagnostics summary:",
+            file=sys.stderr,
+            flush=True,
+        )
+        print(
+            json.dumps(
+                {
+                    "canonical_name_corrections": len(
+                        diagnostics.canonical_name_corrections
+                    ),
+                    "ingredients_moved": len(
+                        diagnostics.ingredients_moved
+                    ),
+                    "duplicates_removed": len(
+                        diagnostics.duplicates_removed
+                    ),
+                    "uncertainties_generated": len(
+                        diagnostics.uncertainties_generated
+                    ),
+                    "semantic_validation_warnings": len(
+                        semantic_warnings
+                    ),
+                    "normalization_seconds": (
+                        diagnostics.duration_seconds
+                    ),
+                    "vision_inference_seconds": metrics.vision_seconds,
+                },
+                indent=2,
+                ensure_ascii=False,
+            ),
+            file=sys.stderr,
+            flush=True,
+        )
+
+    diagnostics_path = os.getenv("VISION_DIAGNOSTICS_PATH", "").strip()
+    if diagnostics_path:
+        path = Path(diagnostics_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        if stream_to_stderr:
+            print(
+                f"Diagnostics written to {path}",
+                file=sys.stderr,
+                flush=True,
+            )
+
+    return payload
+
+
 def recognize_food_with_metrics(
     image_path: str | Path,
     *,
     config: VisionConfig | None = None,
     stream_to_stderr: bool = True,
     allow_correction: bool = True,
+    enable_diagnostics: bool | None = None,
 ) -> tuple[dict[str, Any], InferenceMetrics]:
     """Recognize food and return structured data plus metrics."""
-    global _LAST_METRICS
+    global _LAST_METRICS, _LAST_DIAGNOSTICS
 
     cfg = config or load_config()
     start = time.perf_counter()
+    show_diagnostics = (
+        diagnostics_enabled()
+        if enable_diagnostics is None
+        else enable_diagnostics
+    )
 
     if stream_to_stderr:
         print(f"Model: {cfg.model}", file=sys.stderr, flush=True)
@@ -824,6 +957,7 @@ def recognize_food_with_metrics(
             flush=True,
         )
 
+    vision_started = time.perf_counter()
     raw_response, meta = _chat_once(
         client,
         config=cfg,
@@ -832,13 +966,19 @@ def recognize_food_with_metrics(
         image=image,
         stream_to_stderr=stream_to_stderr,
     )
+    vision_seconds = time.perf_counter() - vision_started
 
     structural_error: str | None = None
     result: FoodRecognition | None = None
+    raw_payload: dict[str, Any] | None = None
+    norm_diagnostics = NormalizationDiagnostics()
     warnings: list[str] = []
 
     try:
-        result = parse_recognition(raw_response)
+        parsed = parse_recognition(raw_response)
+        result, raw_payload, norm_diagnostics = _apply_normalization(
+            parsed
+        )
         duplicates = find_duplicate_items(result.items)
         if duplicates:
             structural_error = (
@@ -871,12 +1011,12 @@ def recognize_food_with_metrics(
         correction_user = CORRECTION_PROMPT.format(
             issues="\n".join(issue_lines[:8])
         )
-        # Include previous output so the model can revise it.
         correction_user += (
             "\n\nPrevious JSON:\n"
             + (raw_response.strip() or "{}")
         )
 
+        correction_started = time.perf_counter()
         raw_response, meta = _chat_once(
             client,
             config=cfg,
@@ -885,9 +1025,13 @@ def recognize_food_with_metrics(
             image=image,
             stream_to_stderr=stream_to_stderr,
         )
+        vision_seconds += time.perf_counter() - correction_started
 
         try:
-            result = parse_recognition(raw_response)
+            parsed = parse_recognition(raw_response)
+            result, raw_payload, norm_diagnostics = (
+                _apply_normalization(parsed)
+            )
             warnings = semantic_validate(result)
             structural_error = None
         except RecognitionError as exc:
@@ -898,10 +1042,15 @@ def recognize_food_with_metrics(
     metrics = _metrics_from_response(meta, elapsed)
     metrics.used_correction = used_correction
     metrics.semantic_warnings = warnings
+    metrics.vision_seconds = round(vision_seconds, 2)
+    metrics.normalization_seconds = (
+        round(norm_diagnostics.duration_seconds, 4)
+    )
 
     if result is None:
         metrics.json_valid = False
         _LAST_METRICS = metrics
+        _LAST_DIAGNOSTICS = None
         _print_metrics(metrics)
         raise RecognitionError(
             structural_error
@@ -910,18 +1059,43 @@ def recognize_food_with_metrics(
 
     metrics.json_valid = True
     metrics.item_count = len(result.items)
+    normalized_payload = result.model_dump()
     _LAST_METRICS = metrics
+
+    if show_diagnostics and raw_payload is not None:
+        _LAST_DIAGNOSTICS = _emit_diagnostics(
+            raw_payload=raw_payload,
+            normalized_payload=normalized_payload,
+            diagnostics=norm_diagnostics,
+            semantic_warnings=warnings,
+            metrics=metrics,
+            stream_to_stderr=stream_to_stderr,
+        )
+    else:
+        _LAST_DIAGNOSTICS = None
 
     if stream_to_stderr:
         _print_metrics(metrics)
+        if metrics.normalization_seconds is not None:
+            print(
+                f"Normalization: {metrics.normalization_seconds:.4f}s",
+                file=sys.stderr,
+                flush=True,
+            )
         for warning in warnings:
             print(
                 f"Semantic warning: {warning}",
                 file=sys.stderr,
                 flush=True,
             )
+        for warning in norm_diagnostics.name_disagreement_warnings:
+            print(
+                f"Normalization warning: {warning}",
+                file=sys.stderr,
+                flush=True,
+            )
 
-    return result.model_dump(), metrics
+    return normalized_payload, metrics
 
 
 def recognize_food(image_path: str | Path) -> dict[str, Any]:
@@ -936,10 +1110,14 @@ def recognize_food(image_path: str | Path) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    enable_diagnostics = False
+    if "--diagnostics" in args:
+        enable_diagnostics = True
+        args = [arg for arg in args if arg != "--diagnostics"]
 
     if len(args) != 1:
         print(
-            "Usage: python qwen_vision.py <image_path>",
+            "Usage: python qwen_vision.py <image_path> [--diagnostics]",
             file=sys.stderr,
         )
         return 1
@@ -969,6 +1147,7 @@ def main(argv: list[str] | None = None) -> int:
         result, _metrics = recognize_food_with_metrics(
             image_path,
             config=config,
+            enable_diagnostics=enable_diagnostics or None,
         )
         print(
             json.dumps(result, indent=2, ensure_ascii=False)
