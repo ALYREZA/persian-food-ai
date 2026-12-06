@@ -2,5 +2,831 @@
   "schema_version": "1.0",
   "split": "evaluation",
   "description": "Held-out seed evaluation set. Synthetic non-food controls are project-local; food images are Wikimedia Commons with attribution.",
-  "images": []
+  "images": [
+    {
+      "image_id": "eval_nonfood_desk_001",
+      "image_path": "images/eval_nonfood_desk_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: wooden desk surface",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_keyboard_001",
+      "image_path": "images/eval_nonfood_keyboard_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: computer keyboard pattern",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_books_001",
+      "image_path": "images/eval_nonfood_books_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: bookshelf colors",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_plant_001",
+      "image_path": "images/eval_nonfood_plant_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: houseplant leaves abstract",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_phone_001",
+      "image_path": "images/eval_nonfood_phone_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: smartphone rectangle",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_car_001",
+      "image_path": "images/eval_nonfood_car_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: car body panel",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_sky_001",
+      "image_path": "images/eval_nonfood_sky_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: blue sky gradient",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_brick_001",
+      "image_path": "images/eval_nonfood_brick_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: brick wall pattern",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_shoe_001",
+      "image_path": "images/eval_nonfood_shoe_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: shoe silhouette",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_watch_001",
+      "image_path": "images/eval_nonfood_watch_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: wristwatch face",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_chair_001",
+      "image_path": "images/eval_nonfood_chair_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: office chair fabric",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_lamp_001",
+      "image_path": "images/eval_nonfood_lamp_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: desk lamp shape",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_envelope_001",
+      "image_path": "images/eval_nonfood_envelope_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: paper envelope",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_mug_empty_001",
+      "image_path": "images/eval_nonfood_mug_empty_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: empty ceramic mug interior",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_cable_001",
+      "image_path": "images/eval_nonfood_cable_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: cable tangle abstract",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_keys_001",
+      "image_path": "images/eval_nonfood_keys_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: metal keys",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_notebook_001",
+      "image_path": "images/eval_nonfood_notebook_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: blank notebook page",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_pen_001",
+      "image_path": "images/eval_nonfood_pen_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: blue pen on paper",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_monitor_001",
+      "image_path": "images/eval_nonfood_monitor_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: blank monitor bezel",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_window_001",
+      "image_path": "images/eval_nonfood_window_001.jpg",
+      "source": "persian-food-ai synthetic non-food control",
+      "license": "project-local",
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Synthetic non-food control: window frame abstract",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_pizza_001",
+      "image_path": "images/eval_intl_pizza_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG",
+      "license": "CC BY-SA 3.0",
+      "is_food": true,
+      "cuisine": "Italian",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Pizza Margherita",
+        "name_fa": "پیتزا مارگاریتا",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Pizza Margherita",
+          "name_fa": "پیتزا مارگاریتا",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "tomato sauce",
+        "cheese",
+        "basil"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Margherita Originale.JPG. Artist: Mario56",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_burger_001",
+      "image_path": "images/eval_intl_burger_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:McDonald%27s_French_Fries_%282024%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "is_food": true,
+      "cuisine": "American",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Hamburger",
+        "name_fa": "همبرگر",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Hamburger",
+          "name_fa": "همبرگر",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        },
+        {
+          "name_en": "French fries",
+          "name_fa": "سیب‌زمینی سرخ‌کرده",
+          "canonical_id": null,
+          "role": "side",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "bun",
+        "patty",
+        "fries"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:McDonald's French Fries (2024).jpg. Artist: Filippos Fragkogiannis",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_sushi_001",
+      "image_path": "images/eval_intl_sushi_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sushi_platter%2C_Nikko%2C_Japan.jpg",
+      "license": "CC BY-SA 4.0",
+      "is_food": true,
+      "cuisine": "Japanese",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Sushi",
+        "name_fa": "سوشی",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Sushi",
+          "name_fa": "سوشی",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "rice",
+        "fish",
+        "nori"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Sushi platter, Nikko, Japan.jpg. Artist: Joli Rumi",
+      "difficulty": "medium",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_pasta_001",
+      "image_path": "images/eval_intl_pasta_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_and_meatballs_1.jpg",
+      "license": "CC BY 2.0",
+      "is_food": true,
+      "cuisine": "Italian",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Spaghetti",
+        "name_fa": "اسپاگتی",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Spaghetti",
+          "name_fa": "اسپاگتی",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "pasta",
+        "tomato sauce"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Spaghetti and meatballs 1.jpg. Artist: jeffreyw",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_salad_001",
+      "image_path": "images/eval_intl_salad_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Greek_salad_and_Tzatziki.jpg",
+      "license": "CC BY-SA 4.0",
+      "is_food": true,
+      "cuisine": "Greek",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Greek salad",
+        "name_fa": "سالاد یونانی",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Greek salad",
+          "name_fa": "سالاد یونانی",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "tomato",
+        "cucumber",
+        "feta"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Greek salad and Tzatziki.jpg. Artist: Paasikivi",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_rice_001",
+      "image_path": "images/eval_intl_rice_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg",
+      "license": "CC0",
+      "is_food": true,
+      "cuisine": "International",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "White rice",
+        "name_fa": "برنج سفید",
+        "canonical_id": "chelow",
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [
+        {
+          "name_en": "Chelow",
+          "name_fa": "چلو",
+          "canonical_id": "chelow",
+          "role": "main",
+          "notes": null
+        },
+        {
+          "name_en": "White rice",
+          "name_fa": "برنج سفید",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "canonical_food_ids": [
+        "chelow"
+      ],
+      "expected_items": [
+        {
+          "name_en": "White rice",
+          "name_fa": "برنج سفید",
+          "canonical_id": "chelow",
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "white rice"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:A bowl of rice.jpg. Artist: Douglas Perkins",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_kebab_001",
+      "image_path": "images/eval_intl_kebab_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kebab_Gerashi.jpg",
+      "license": "CC BY-SA 4.0",
+      "is_food": true,
+      "cuisine": "International",
+      "category": "kebabs",
+      "expected_main_dish": {
+        "name_en": "Shish kebab",
+        "name_fa": "شیش کباب",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [
+        {
+          "name_en": "Chenjeh",
+          "name_fa": "چنجه",
+          "canonical_id": "chenjeh",
+          "role": "main",
+          "notes": null
+        },
+        {
+          "name_en": "Shish kebab",
+          "name_fa": "شیش کباب",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Shish kebab",
+          "name_fa": "شیش کباب",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "grilled meat",
+        "skewer"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Kebab Gerashi.jpg. Artist: Amin Noubahar",
+      "difficulty": "medium",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_omelette_001",
+      "image_path": "images/eval_intl_omelette_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Omelette_on_a_plate.jpg",
+      "license": "CC BY 2.0",
+      "is_food": true,
+      "cuisine": "International",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Omelette",
+        "name_fa": "املت",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [
+        {
+          "name_en": "Omelet Gojeh",
+          "name_fa": "املت گوجه",
+          "canonical_id": "omelet_gojeh",
+          "role": "main",
+          "notes": null
+        },
+        {
+          "name_en": "Omelette",
+          "name_fa": "املت",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Omelette",
+          "name_fa": "املت",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "egg"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Omelette on a plate.jpg. Artist: Infrogmation of New Orleans",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_sandwich_001",
+      "image_path": "images/eval_intl_sandwich_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Club-sandwich.jpg",
+      "license": "CC BY 3.0",
+      "is_food": true,
+      "cuisine": "International",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Sandwich",
+        "name_fa": "ساندویچ",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Sandwich",
+          "name_fa": "ساندویچ",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "bread",
+        "filling"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Club-sandwich.jpg. Artist: Memm",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_fried_chicken_001",
+      "image_path": "images/eval_intl_fried_chicken_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Fried-Chicken-Set.jpg",
+      "license": "CC0",
+      "is_food": true,
+      "cuisine": "International",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Fried chicken",
+        "name_fa": "مرغ سوخاری",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Fried chicken",
+          "name_fa": "مرغ سوخاری",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "breaded chicken"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Fried-Chicken-Set.jpg. Artist: Evan-Amos",
+      "difficulty": "easy",
+      "split": "evaluation"
+    }
+  ]
 }
