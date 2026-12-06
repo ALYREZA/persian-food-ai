@@ -21,12 +21,15 @@ sys.path.insert(0, str(MODULE_DIR))
 
 from evaluation.cache import file_sha256  # noqa: E402
 from evaluation.dataset import (  # noqa: E402
-    empty_annotation_file,
     ensure_dataset_layout,
     load_annotation_file,
     write_annotation_file,
 )
-from evaluation.schema import FoodNameRef, ImageAnnotation  # noqa: E402
+from evaluation.schema import (  # noqa: E402
+    FoodNameRef,
+    ImageAnnotation,
+    empty_annotation_file,
+)
 
 
 EVAL_IMAGES = MODULE_DIR / "datasets" / "evaluation" / "images"

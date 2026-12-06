@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "persian-food-ai"
+version = "0.4.0"
+description = "Local Persian food recognition and hybrid nutrition estimation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "huggingface_hub>=0.24.0",
+  "ollama>=0.4.0",
+  "pillow>=10.0.0",
+  "pydantic>=2.0.0",
+  "python-multipart>=0.0.9",
+  "torch>=2.2.0",
+  "torchvision>=0.17.0",
+  "transformers>=4.44.0",
+  "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27.0",
+]
+
+[tool.setuptools]
+py-modules = [
+  "api",
+  "benchmark_vision",
+  "caloriek",
+  "evaluate_nutrition",
+  "evaluate_vision",
+  "food_normalizer",
+  "main",
+  "nutrition",
+  "profile_pipeline",
+  "qwen_vision",
+  "services",
+  "test_qwen",
+]
+
+[tool.setuptools.packages.find]
+include = ["evaluation*"]

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "description": "Seed nutrition ground-truth template. Replace/extend with measured meals before claiming accuracy.",
+  "meals": [
+    {
+      "meal_id": "nut_dev_meal_001",
+      "image_path": "datasets/development/images/meal.jpg",
+      "tier": "C",
+      "cuisine": "Persian",
+      "weight_g": null,
+      "item_weights": null,
+      "nutrition": {
+        "calories_kcal": null,
+        "weight_g": null,
+        "protein_g": null,
+        "carbohydrates_g": null,
+        "fat_g": null
+      },
+      "source": "placeholder — needs weighed / recipe GT",
+      "notes": "Fixture image only. Null nutrition fields keep dry-run valid without fake accuracy claims."
+    }
+  ]
+}

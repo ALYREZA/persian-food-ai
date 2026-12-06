@@ -827,6 +827,197 @@
       "notes": "Wikimedia Commons seed. File:Fried-Chicken-Set.jpg. Artist: Evan-Amos",
       "difficulty": "easy",
       "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_taco_001",
+      "image_path": "images/eval_intl_taco_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg",
+      "license": "CC BY-SA 2.0",
+      "is_food": true,
+      "cuisine": "Mexican",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Tacos",
+        "name_fa": "تاکو",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Tacos",
+          "name_fa": "تاکو",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "tortilla",
+        "filling"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:001 Tacos de carnitas, carne asada y al pastor.jpg. Artist: Larry Miller",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_curry_001",
+      "image_path": "images/eval_intl_curry_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hainanese_Curry_Rice_by_Banej.jpg",
+      "license": "CC BY-SA 3.0",
+      "is_food": true,
+      "cuisine": "Indian",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Curry",
+        "name_fa": "کاری",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Curry",
+          "name_fa": "کاری",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        },
+        {
+          "name_en": "Rice",
+          "name_fa": "برنج",
+          "canonical_id": null,
+          "role": "side",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "curry sauce",
+        "rice"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Hainanese Curry Rice by Banej.jpg. Artist: Banej",
+      "difficulty": "medium",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_croissant_001",
+      "image_path": "images/eval_intl_croissant_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pain_au_chocolat_Luc_Viatour.jpg",
+      "license": "CC BY-SA 3.0",
+      "is_food": true,
+      "cuisine": "French",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Croissant",
+        "name_fa": "کروسان",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Croissant",
+          "name_fa": "کروسان",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "pastry"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Pain au chocolat Luc Viatour.jpg. Artist: Luc Viatour",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_pancakes_001",
+      "image_path": "images/eval_intl_pancakes_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pancake_with_maple_syrup_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "is_food": true,
+      "cuisine": "International",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Pancakes",
+        "name_fa": "پنکیک",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Pancakes",
+          "name_fa": "پنکیک",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "pancakes",
+        "syrup"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Pancake with maple syrup 1.jpg. Artist: Maffeth.opiana",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_noodles_001",
+      "image_path": "images/eval_intl_noodles_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chinese_Chow_mein_noodles_in_Po_Toi.jpg",
+      "license": "CC BY-SA 4.0",
+      "is_food": true,
+      "cuisine": "Asian",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Stir-fried noodles",
+        "name_fa": "نودل تفت‌داده",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Stir-fried noodles",
+          "name_fa": "نودل تفت‌داده",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "noodles",
+        "vegetables"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Chinese Chow mein noodles in Po Toi.jpg. Artist: Peachyeung316",
+      "difficulty": "medium",
+      "split": "evaluation"
     }
   ]
 }
