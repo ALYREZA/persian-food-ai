@@ -1,22 +1,32 @@
+
+import os
+import sys
+import json
+import time
 import ollama
-from pydantic import BaseModel, Field
-from pathlib import Path
+
+from pydantic import BaseModel
+from PIL import Image, ImageOps
+from io import BytesIO
 
 
-MODEL_NAME = "qwen3-vl:2b"
+MODEL_NAME = os.getenv(
+    "VISION_MODEL",
+    "qwen3-vl:4b-instruct"
+)
 
-# qwen3-vl:2b is a thinking model. Prefilling an empty think block
-# skips reasoning so structured JSON lands in message.content.
-EMPTY_THINK_PREFILL = "<think>\n\n</think>\n\n"
 
+# ==========================================
+# Output schemas
+# ==========================================
 
 class FoodItem(BaseModel):
     name_fa: str
     name_en: str
-    visible_ingredients: list[str] = Field(max_length=8)
-    inferred_ingredients: list[str] = Field(max_length=8)
+    visible_ingredients: list[str]
+    inferred_ingredients: list[str]
     cooking_method: str
-    alternative_names: list[str] = Field(max_length=4)
+    alternative_names: list[str]
 
 
 class FoodRecognition(BaseModel):
@@ -24,111 +34,140 @@ class FoodRecognition(BaseModel):
     cuisine: str
     dish_name_fa: str
     dish_name_en: str
-    items: list[FoodItem] = Field(max_length=6)
-    uncertainties: list[str] = Field(max_length=5)
+    items: list[FoodItem]
+    uncertainties: list[str]
 
+
+# ==========================================
+# System prompt
+# ==========================================
 
 SYSTEM_PROMPT = """
-You are a food recognition expert specializing in
-Iranian and Persian cuisine.
+You are a visual food recognition assistant
+specializing in Iranian cuisine and capable
+of recognizing international foods.
 
-Analyze the provided food photograph.
+Identify food using visible evidence.
 
-Recognize traditional Iranian dishes, including:
+PERSIAN FOOD KNOWLEDGE:
 
-- Ghormeh Sabzi (قورمه سبزی)
-- Gheimeh (قیمه)
-- Fesenjan (فسنجان)
-- Tahchin (ته چین)
-- Kabab Koobideh (کباب کوبیده)
-- Zereshk Polo (زرشک پلو)
-- Loobia Polo (لوبیا پلو)
-- Adas Polo (عدس پلو)
-- Ash Reshteh (آش رشته)
-- Abgoosht (آبگوشت)
-- Mirza Ghasemi (میرزا قاسمی)
-- Kashk Bademjan (کشک بادمجان)
-- Kuku Sabzi (کوکو سبزی)
+- Ghormeh Sabzi (قرمه سبزی):
+  Dark green or brown herb stew with kidney
+  beans, meat chunks and dried Persian lime.
 
-Instructions:
+- Gheymeh (قیمه):
+  Tomato-based stew with yellow split peas,
+  meat, dried lime and often fried potatoes.
 
-1. Identify all distinct visible food items.
-2. Return both Persian and English food names.
-3. Separate visible and inferred ingredients.
-4. Identify probable cooking methods.
-5. Provide alternatives when identification is uncertain.
-6. Do not assume every meal is Iranian.
-7. Do not estimate calories or macronutrients.
-8. Keep every list short. Do not repeat values.
-9. Return valid JSON matching the provided schema.
+- Fesenjan (فسنجان):
+  Thick dark brown walnut and pomegranate stew.
+
+- Karafs (خورش کرفس):
+  Herb stew with visible celery pieces.
+
+- Bademjan (خورش بادمجان):
+  Eggplant and tomato-based stew.
+
+- Chelow (چلو):
+  Cooked white long-grain rice.
+
+- Saffron rice (برنج زعفرانی):
+  Yellow or orange-colored rice grains,
+  often served on top of white rice.
+
+- Salad Shirazi (سالاد شیرازی):
+  Finely diced cucumber, tomato and onion.
+
+- Zereshk Polo (زرشک پلو):
+  Rice with red barberries.
+
+- Baghali Polo (باقالی پلو):
+  Rice with dill and broad beans.
+
+- Adas Polo (عدس پلو):
+  Rice mixed with lentils.
+
+VISUAL DISAMBIGUATION:
+
+- Yellow grains on white rice may be saffron
+  rice rather than shredded cheese.
+- Round brown objects in Persian stews may
+  be dried Persian limes rather than eggs.
+- Distinguish kidney beans from chickpeas
+  and yellow split peas.
+- Dark herb stew containing kidney beans
+  is consistent with Ghormeh Sabzi.
+- Dark color alone does not establish Fesenjan.
+
+RULES:
+
+- Identify only food actually present.
+- Do not force a Persian classification.
+- Treat mixed stews as one food item.
+- Separate visible side dishes.
+- Provide Persian and English names.
+- Distinguish visible and inferred ingredients.
+- Do not assume meat species.
+- Use "unknown" when uncertain.
+- Do not invent ingredients.
+- Do not estimate nutritional values.
+- Return only valid JSON matching the schema.
 """
 
 
-def recognition_schema():
-    """Inline nested schema so Ollama does not need $ref/$defs."""
-    item_schema = {
-        "type": "object",
-        "properties": {
-            "name_fa": {"type": "string"},
-            "name_en": {"type": "string"},
-            "visible_ingredients": {
-                "type": "array",
-                "items": {"type": "string"},
-                "maxItems": 8
-            },
-            "inferred_ingredients": {
-                "type": "array",
-                "items": {"type": "string"},
-                "maxItems": 8
-            },
-            "cooking_method": {"type": "string"},
-            "alternative_names": {
-                "type": "array",
-                "items": {"type": "string"},
-                "maxItems": 4
-            }
-        },
-        "required": [
-            "name_fa",
-            "name_en",
-            "visible_ingredients",
-            "inferred_ingredients",
-            "cooking_method",
-            "alternative_names"
-        ]
-    }
+# ==========================================
+# Image preprocessing
+# ==========================================
 
-    return {
-        "type": "object",
-        "properties": {
-            "is_food": {"type": "boolean"},
-            "cuisine": {"type": "string"},
-            "dish_name_fa": {"type": "string"},
-            "dish_name_en": {"type": "string"},
-            "items": {
-                "type": "array",
-                "items": item_schema,
-                "maxItems": 6
-            },
-            "uncertainties": {
-                "type": "array",
-                "items": {"type": "string"},
-                "maxItems": 5
-            }
-        },
-        "required": [
-            "is_food",
-            "cuisine",
-            "dish_name_fa",
-            "dish_name_en",
-            "items",
-            "uncertainties"
-        ]
-    }
+def prepare_image(image_path):
+    with Image.open(image_path) as source:
+        image = ImageOps.exif_transpose(source)
+        image = image.convert("RGB")
 
+        image.thumbnail(
+            (1280, 1280),
+            Image.Resampling.LANCZOS
+        )
+
+        buffer = BytesIO()
+
+        image.save(
+            buffer,
+            format="JPEG",
+            quality=95
+        )
+
+        return buffer.getvalue()
+
+
+# ==========================================
+# Food recognition
+# ==========================================
 
 def recognize_food(image_path):
-    response = ollama.chat(
+    start = time.perf_counter()
+
+    print(
+        f"Model: {MODEL_NAME}",
+        file=sys.stderr,
+        flush=True
+    )
+
+    print(
+        "Preparing image...",
+        file=sys.stderr,
+        flush=True
+    )
+
+    image = prepare_image(image_path)
+
+    print(
+        "Sending request to Ollama...",
+        file=sys.stderr,
+        flush=True
+    )
+
+    stream = ollama.chat(
         model=MODEL_NAME,
         messages=[
             {
@@ -137,50 +176,97 @@ def recognize_food(image_path):
             },
             {
                 "role": "user",
-                "content": "Identify the food in this image.",
-                "images": [
-                    str(Path(image_path).resolve())
-                ]
-            },
-            {
-                "role": "assistant",
-                "content": EMPTY_THINK_PREFILL
+                "content": (
+                    "Identify this meal and its distinct "
+                    "visible food items. Use visual evidence "
+                    "to distinguish similar dishes."
+                ),
+                "images": [image]
             }
         ],
-        format=recognition_schema(),
+        format=FoodRecognition.model_json_schema(),
         options={
             "temperature": 0,
-            "num_ctx": 4096,
-            "num_predict": 1024,
-            "repeat_penalty": 1.2
+            "num_ctx": 8192,
+            "num_predict": 2048,
+            "repeat_penalty": 1.1,
+            "seed": 42
         },
-        keep_alive=0
+        stream=True,
+        keep_alive="5m"
     )
 
-    content = (response.message.content or "").strip()
+    chunks = []
 
-    if not content:
-        thinking = (getattr(response.message, "thinking", None) or "").strip()
-        raise RuntimeError(
-            "Qwen returned empty content. "
-            f"Model={MODEL_NAME!r}, "
-            f"done_reason={getattr(response, 'done_reason', None)!r}. "
-            f"Thinking preview: {thinking[:200]!r}"
+    for chunk in stream:
+        content = chunk.message.content or ""
+
+        print(
+            content,
+            end="",
+            file=sys.stderr,
+            flush=True
         )
 
-    result = FoodRecognition.model_validate_json(content)
+        chunks.append(content)
+
+    raw_response = "".join(chunks)
+
+    elapsed = time.perf_counter() - start
+
+    print(
+        f"\nInference completed in {elapsed:.2f}s",
+        file=sys.stderr,
+        flush=True
+    )
+
+    result = FoodRecognition.model_validate_json(
+        raw_response
+    )
 
     return result.model_dump()
 
 
+# ==========================================
+# CLI entry point
+# ==========================================
+
 if __name__ == "__main__":
-    import sys
-    import json
 
-    result = recognize_food(sys.argv[1])
+    if len(sys.argv) != 2:
+        print(
+            "Usage: python qwen_vision.py <image_path>",
+            file=sys.stderr
+        )
+        sys.exit(1)
 
-    print(json.dumps(
-        result,
-        indent=2,
-        ensure_ascii=False
-    ))
+    image_path = sys.argv[1]
+
+    if not os.path.isfile(image_path):
+        print(
+            f"Image not found: {image_path}",
+            file=sys.stderr
+        )
+        sys.exit(1)
+
+    try:
+        print(
+            "Starting food recognition...",
+            file=sys.stderr,
+            flush=True
+        )
+
+        result = recognize_food(image_path)
+
+        print(json.dumps(
+            result,
+            indent=2,
+            ensure_ascii=False
+        ))
+
+    except Exception as exc:
+        print(
+            f"\nError: {exc}",
+            file=sys.stderr
+        )
+        raise

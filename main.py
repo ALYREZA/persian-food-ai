@@ -86,7 +86,7 @@ def analyze_meal(image_path, device=None):
         "nutrition": nutrition,
         "validation": validate_nutrition(nutrition),
         "metadata": {
-            "recognition_model": "qwen3-vl:2b",
+            "recognition_model": "qwen3-vl:2b-instruct",
             "nutrition_model": "Dralkh/CalorieK",
             "nutrition_scope": "whole_image",
             "estimated": True,
@@ -112,7 +112,7 @@ if __name__ == "__main__":
     parser.add_argument("image")
     parser.add_argument(
         "--output",
-        default="result.json"
+        default="outputs/result.json"
     )
     parser.add_argument(
         "--device",
@@ -133,11 +133,13 @@ if __name__ == "__main__":
         ensure_ascii=False
     )
 
-    Path(args.output).write_text(
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
         output,
         encoding="utf-8"
     )
 
     print(output)
-    print(f"\nResult saved to {args.output}")
+    print(f"\nResult saved to {output_path}")
 

@@ -21,7 +21,7 @@ build/
 htmlcov/
 
 # Local run output
-result.json
+outputs/
 
 # Hugging Face / model caches (if ever downloaded into the repo)
 .cache/

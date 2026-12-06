@@ -36,7 +36,7 @@ Full pipeline (recognition + nutrition → JSON file):
 
 ```bash
 python main.py meal.jpg
-python main.py meal.jpg --output result.json
+python main.py meal.jpg --output outputs/result.json
 python main.py meal.jpg --device mps   # or cpu / cuda
 ```
 
@@ -45,11 +45,12 @@ Modules alone:
 ```bash
 python qwen_vision.py meal.jpg
 python caloriek.py meal.jpg
+python test_qwen.py meal.jpg   # writes outputs/diagnostic_results.json
 ```
 
 ## Output
 
-Example fields in `result.json`:
+Example fields in `outputs/result.json`:
 
 | Field | Description |
 | --- | --- |
@@ -65,8 +66,9 @@ Example fields in `result.json`:
 main.py           # CLI orchestration
 qwen_vision.py    # Ollama + Qwen3-VL food recognition
 caloriek.py       # CalorieK nutrition estimator
+test_qwen.py      # Prompt diagnostics
 meal.jpg          # Sample image
-result.json       # Sample output
+outputs/          # result + diagnostic JSON
 ```
 
 ## Limitations

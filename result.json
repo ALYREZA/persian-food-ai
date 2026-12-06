@@ -1,0 +1,102 @@
+{
+  "image": "meal.jpg",
+  "is_food": true,
+  "recognition": {
+    "is_food": true,
+    "cuisine": "Iranian",
+    "dish_name_fa": "قورمه سبزی",
+    "dish_name_en": "Ghormeh Sabzi",
+    "items": [
+      {
+        "name_fa": "گوشت قهوه‌ای",
+        "name_en": "Pork",
+        "visible_ingredients": [
+          "pork"
+        ],
+        "inferred_ingredients": [],
+        "cooking_method": "boiling, simmering",
+        "alternative_names": []
+      },
+      {
+        "name_fa": "قورمه سبزی",
+        "name_en": "Ghormeh Sabzi",
+        "visible_ingredients": [
+          "green vegetables"
+        ],
+        "inferred_ingredients": [],
+        "cooking_method": "boiling, simmering",
+        "alternative_names": []
+      },
+      {
+        "name_fa": "قیمه",
+        "name_en": "Gheimeh",
+        "visible_ingredients": [
+          "cucumber"
+        ],
+        "inferred_ingredients": [],
+        "cooking_method": "boiling, simmering",
+        "alternative_names": []
+      },
+      {
+        "name_fa": "لوبیا پلو",
+        "name_en": "Loobia Polo",
+        "visible_ingredients": [
+          "rice"
+        ],
+        "inferred_ingredients": [],
+        "cooking_method": "boiling, simmering",
+        "alternative_names": []
+      },
+      {
+        "name_fa": "آش رشته",
+        "name_en": "Ash Reshteh",
+        "visible_ingredients": [
+          "rice"
+        ],
+        "inferred_ingredients": [],
+        "cooking_method": "boiling, simmering",
+        "alternative_names": []
+      },
+      {
+        "name_fa": "آبگوشت",
+        "name_en": "Abgoosht",
+        "visible_ingredients": [
+          "cucumber"
+        ],
+        "inferred_ingredients": [],
+        "cooking_method": "boiling, simmering",
+        "alternative_names": []
+      }
+    ],
+    "uncertainties": [
+      "The dish name is not explicitly stated in the image.",
+      "Some ingredients are visible but their exact identity cannot be confirmed."
+    ]
+  },
+  "nutrition": {
+    "calories_kcal": 502.7,
+    "weight_g": 349.5,
+    "protein_g": 45.1,
+    "carbohydrates_g": 20.1,
+    "fat_g": 31.2
+  },
+  "validation": {
+    "calories_from_macros": 541.6,
+    "calorie_difference_percent": 7.7,
+    "warnings": []
+  },
+  "metadata": {
+    "recognition_model": "qwen3-vl:2b",
+    "nutrition_model": "Dralkh/CalorieK",
+    "nutrition_scope": "whole_image",
+    "estimated": true,
+    "qwen_seconds": 22.24,
+    "caloriek_seconds": 3.95,
+    "total_seconds": 26.18
+  },
+  "limitations": [
+    "Portion sizes are visually estimated.",
+    "Hidden cooking oils may not be detected.",
+    "Persian cuisine accuracy is not validated."
+  ]
+}
