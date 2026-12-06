@@ -45,7 +45,9 @@ WEAK_COOKING_METHODS = {
     "presented",
     "traditional preparation",
     "fresh herb",
+    "fresh garnish",
     "raw garnish",
+    "decorative carving",
     "unknown",
     "",
 }
@@ -79,11 +81,16 @@ class NormalizationDiagnostics:
         default_factory=list
     )
     name_disagreement_warnings: list[str] = field(default_factory=list)
+    rejected_alternative_names: list[dict[str, str]] = field(
+        default_factory=list
+    )
+    ingredient_warnings: list[str] = field(default_factory=list)
     duration_seconds: float = 0.0
 
 
 _ALIAS_INDEX: dict[str, dict[str, Any]] | None = None
 _FA_INDEX: dict[str, dict[str, Any]] | None = None
+_ENTRIES_BY_ID: dict[str, dict[str, Any]] | None = None
 
 
 def _normalize_key(text: str) -> str:
@@ -112,15 +119,23 @@ def load_canonical_foods(
 
 def build_canonical_indexes(
     foods: list[dict[str, Any]] | None = None,
-) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+) -> tuple[
+    dict[str, dict[str, Any]],
+    dict[str, dict[str, Any]],
+    dict[str, dict[str, Any]],
+]:
     """Build exact alias maps for English/Persian canonical lookup."""
     entries = foods if foods is not None else load_canonical_foods()
     alias_index: dict[str, dict[str, Any]] = {}
     fa_index: dict[str, dict[str, Any]] = {}
+    entries_by_id: dict[str, dict[str, Any]] = {}
 
     for entry in entries:
+        entry_id = str(entry.get("id") or "")
+        if entry_id:
+            entries_by_id[entry_id] = entry
         record = {
-            "id": entry.get("id", ""),
+            "id": entry_id,
             "name_en": entry.get("name_en", ""),
             "name_fa": entry.get("name_fa", ""),
             "kind": entry.get("kind", "dish"),
@@ -147,36 +162,133 @@ def build_canonical_indexes(
                         record,
                     )
 
-    return alias_index, fa_index
+    return alias_index, fa_index, entries_by_id
 
 
 def _get_indexes() -> tuple[
     dict[str, dict[str, Any]],
     dict[str, dict[str, Any]],
+    dict[str, dict[str, Any]],
 ]:
-    global _ALIAS_INDEX, _FA_INDEX
-    if _ALIAS_INDEX is None or _FA_INDEX is None:
-        _ALIAS_INDEX, _FA_INDEX = build_canonical_indexes()
-    return _ALIAS_INDEX, _FA_INDEX
+    global _ALIAS_INDEX, _FA_INDEX, _ENTRIES_BY_ID
+    if (
+        _ALIAS_INDEX is None
+        or _FA_INDEX is None
+        or _ENTRIES_BY_ID is None
+    ):
+        _ALIAS_INDEX, _FA_INDEX, _ENTRIES_BY_ID = build_canonical_indexes()
+    return _ALIAS_INDEX, _FA_INDEX, _ENTRIES_BY_ID
 
 
 def reset_canonical_cache() -> None:
     """Clear cached indexes (useful in tests)."""
-    global _ALIAS_INDEX, _FA_INDEX
+    global _ALIAS_INDEX, _FA_INDEX, _ENTRIES_BY_ID
     _ALIAS_INDEX = None
     _FA_INDEX = None
+    _ENTRIES_BY_ID = None
 
 
 def lookup_canonical(name_en: str) -> dict[str, Any] | None:
     """Exact case-insensitive alias lookup for an English food name."""
-    alias_index, _fa_index = _get_indexes()
+    alias_index, _fa_index, _entries = _get_indexes()
     return alias_index.get(_normalize_key(name_en))
 
 
 def lookup_canonical_fa(name_fa: str) -> dict[str, Any] | None:
     """Exact case-insensitive lookup for a Persian food name."""
-    _alias_index, fa_index = _get_indexes()
+    _alias_index, fa_index, _entries = _get_indexes()
     return fa_index.get(_normalize_key(name_fa))
+
+
+def verified_aliases_for(entry_id: str) -> list[str]:
+    """Return deduplicated verified aliases for a knowledge entry."""
+    _alias_index, _fa_index, entries_by_id = _get_indexes()
+    entry = entries_by_id.get(entry_id)
+    if not entry:
+        return []
+
+    canonical_en = _normalize_key(str(entry.get("name_en") or ""))
+    canonical_fa = _normalize_key(str(entry.get("name_fa") or ""))
+    aliases: list[str] = []
+    seen: set[str] = set()
+
+    for alias in entry.get("alternative_names") or []:
+        text = _collapse_spaces(str(alias))
+        if not text:
+            continue
+        key = _normalize_key(text)
+        if not key or key in seen:
+            continue
+        if key in {canonical_en, canonical_fa}:
+            continue
+        seen.add(key)
+        aliases.append(text)
+    return aliases
+
+
+def sanitize_alternative_names(
+    *,
+    item_name: str,
+    candidates: list[str],
+    entry_id: str | None,
+    diagnostics: NormalizationDiagnostics | None = None,
+) -> list[str]:
+    """
+    Keep only verified knowledge aliases for canonical foods.
+
+    Reject model-invented aliases (diagnostics only). Unknown foods get [].
+    """
+    if not entry_id:
+        for alias in candidates:
+            text = _collapse_spaces(str(alias))
+            if not text:
+                continue
+            if diagnostics is not None:
+                diagnostics.rejected_alternative_names.append({
+                    "item": item_name,
+                    "alias": text,
+                    "reason": "unknown_food_unvalidated_alias",
+                })
+        return []
+
+    verified = verified_aliases_for(entry_id)
+    verified_keys = {_normalize_key(alias) for alias in verified}
+    _alias_index, _fa_index, entries_by_id = _get_indexes()
+    entry = entries_by_id.get(entry_id) or {}
+    canonical_keys = {
+        _normalize_key(str(entry.get("name_en") or "")),
+        _normalize_key(str(entry.get("name_fa") or "")),
+    }
+
+    for alias in candidates:
+        text = _collapse_spaces(str(alias))
+        if not text:
+            continue
+        key = _normalize_key(text)
+        if key in canonical_keys:
+            if diagnostics is not None:
+                diagnostics.rejected_alternative_names.append({
+                    "item": item_name,
+                    "alias": text,
+                    "reason": "identical_to_canonical_name",
+                })
+            continue
+        if key in verified_keys:
+            continue
+
+        # Alias for a different food identity, or unverified invention.
+        other = lookup_canonical(text) or lookup_canonical_fa(text)
+        reason = "unverified_model_alias"
+        if other and other.get("id") != entry_id:
+            reason = "different_food_identity"
+        if diagnostics is not None:
+            diagnostics.rejected_alternative_names.append({
+                "item": item_name,
+                "alias": text,
+                "reason": reason,
+            })
+
+    return verified
 
 
 def _contains_inference_marker(text: str) -> bool:
@@ -344,6 +456,8 @@ def normalize_cooking_method(method: str) -> str:
         "garnished",
         "presentation",
         "traditionally",
+        "decorative",
+        "fresh garnish",
     )
     if any(fragment in lowered for fragment in weak_fragments):
         return "unknown"
@@ -387,9 +501,9 @@ def generate_uncertainties(
 
         visible_blob = " ".join(visible).lower()
         inferred_blob = " ".join(inferred).lower()
-        combined = f"{visible_blob} {inferred_blob}"
-
+        combined = f"{visible_blob} {inferred_blob} {name.lower()}"
         existing_blob = " ".join(statements).lower()
+
         if (
             "meat" in combined
             and not any(species in combined for species in MEAT_SPECIES)
@@ -397,6 +511,49 @@ def generate_uncertainties(
         ):
             statements.append(
                 f"meat species for {name} is unknown"
+            )
+
+        if (
+            "stew" in name.lower()
+            or "herb stew" in visible_blob
+        ) and "herb composition" not in existing_blob and "exact herb" not in existing_blob:
+            statements.append(
+                f"exact herb composition for {name} is unknown"
+            )
+
+        if any(
+            token in visible_blob
+            for token in ("dried lime", "persian lime", "dried persian lime")
+        ) and "lime identity" not in existing_blob:
+            statements.append(
+                f"dried Persian lime identity in {name} is visually "
+                "unverified"
+            )
+
+        yellow_rice = any(
+            token in visible_blob
+            for token in (
+                "yellow",
+                "orange-colored",
+                "orange coloured",
+                "saffron-colored",
+                "saffron coloured",
+            )
+        )
+        claims_saffron = (
+            "saffron" in name.lower()
+            or "زعفرانی" in str(item.get("name_fa") or "")
+            or "saffron" in inferred_blob
+        )
+        if (
+            yellow_rice
+            and claims_saffron
+            and "coloring" not in existing_blob
+            and "color alone" not in existing_blob
+        ):
+            statements.append(
+                f"yellow/orange rice coloring for {name} is unverified; "
+                "saffron is not confirmed by color alone"
             )
 
         canonical = lookup_canonical(name)
@@ -421,12 +578,17 @@ def generate_uncertainties(
                     f"{_collapse_spaces(value)}"
                 )
 
-    # Deduplicate while preserving order.
+    # Deduplicate while preserving order / near-duplicates.
     deduped: list[str] = []
     seen: set[str] = set()
     for statement in statements:
         key = _normalize_key(statement)
         if key in seen:
+            continue
+        # Skip near-duplicate meat-species lines.
+        if "meat species" in key and any(
+            "meat species" in prior for prior in seen
+        ):
             continue
         seen.add(key)
         deduped.append(statement)
@@ -438,17 +600,22 @@ def normalize_food_names(
     *,
     diagnostics: NormalizationDiagnostics | None = None,
 ) -> dict[str, Any]:
-    """Apply unambiguous canonical bilingual naming."""
+    """Apply unambiguous canonical bilingual naming and verified aliases."""
     updated = dict(item)
     name_en = str(updated.get("name_en") or "").strip()
     name_fa = str(updated.get("name_fa") or "").strip()
+    original_alternatives = [
+        _collapse_spaces(str(value))
+        for value in (updated.get("alternative_names") or [])
+        if str(value).strip()
+    ]
+    # Candidate aliases include prior alternatives plus pre-correction names.
+    candidate_aliases = list(original_alternatives)
 
     en_match = lookup_canonical(name_en) if name_en else None
     fa_match = lookup_canonical_fa(name_fa) if name_fa else None
 
     if en_match and fa_match and en_match["id"] != fa_match["id"]:
-        # Warn only: English alias match does not prove the visual label,
-        # but Persian is corrected from the English canonical when present.
         warning = (
             f"English/Persian name disagreement for "
             f"{name_en!r} / {name_fa!r}"
@@ -468,20 +635,37 @@ def normalize_food_names(
                     "to_fa": canonical_fa,
                     "id": en_match["id"],
                 })
+            # Keep rejected originals for diagnostics via sanitize, not aliases.
+            if (
+                name_en
+                and name_en not in candidate_aliases
+                and _normalize_key(name_en) != _normalize_key(canonical_en)
+            ):
+                candidate_aliases.append(name_en)
+            if (
+                name_fa
+                and name_fa not in candidate_aliases
+                and _normalize_key(name_fa) != _normalize_key(canonical_fa)
+            ):
+                candidate_aliases.append(name_fa)
             updated["name_en"] = canonical_en
             updated["name_fa"] = canonical_fa
-            alternatives = list(updated.get("alternative_names") or [])
-            for alias in (name_en, name_fa):
-                if alias and alias not in alternatives and alias not in {
-                    canonical_en,
-                    canonical_fa,
-                }:
-                    alternatives.append(alias)
-            updated["alternative_names"] = alternatives
+
+        updated["alternative_names"] = sanitize_alternative_names(
+            item_name=str(updated.get("name_en") or name_en),
+            candidates=candidate_aliases,
+            entry_id=str(en_match["id"]),
+            diagnostics=diagnostics,
+        )
         return updated
 
-    # No English canonical match: do not rewrite international/unknown names
-    # from Persian alone (that would change visual identity unsafely).
+    # Unknown / international food: preserve identity, clear unvalidated aliases.
+    updated["alternative_names"] = sanitize_alternative_names(
+        item_name=name_en or name_fa or "unknown",
+        candidates=candidate_aliases,
+        entry_id=None,
+        diagnostics=diagnostics,
+    )
     return updated
 
 

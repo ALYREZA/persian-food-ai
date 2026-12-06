@@ -115,6 +115,7 @@ PY
 ## Normalization behavior
 
 - **Canonical names** — exact alias matching against `knowledge/persian_foods.json` (case-insensitive). Fixes unambiguous Persian translations such as Dill → شوید. Unknown/international names are left unchanged.
+- **Alternative names** — for known foods, populated only from verified knowledge aliases. Incorrect model-generated aliases (for example زردچوبه for radish, or دیل for dill) are rejected into diagnostics, not kept in the public JSON.
 - **Ingredient lists** — moves explicitly inferred/uncertain entries out of `visible_ingredients`, preserves absence/negation statements, and removes conservative duplicates.
 - **Uncertainties** — generated from inferred ingredients, unknown meat species, and weak cooking methods. Distinct from semantic validation warnings.
 - **Cooking methods** — presentation phrases such as "garnished after serving" become `unknown`.

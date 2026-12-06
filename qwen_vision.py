@@ -835,6 +835,7 @@ def _apply_normalization(
 
 def _emit_diagnostics(
     *,
+    raw_ollama_response: str | None,
     raw_payload: dict[str, Any],
     normalized_payload: dict[str, Any],
     diagnostics: NormalizationDiagnostics,
@@ -843,13 +844,18 @@ def _emit_diagnostics(
     stream_to_stderr: bool,
 ) -> dict[str, Any]:
     payload = {
-        "raw_recognition": raw_payload,
+        "raw_ollama_response": raw_ollama_response,
+        "parsed_before_normalization": raw_payload,
         "normalized_recognition": normalized_payload,
         "canonical_name_corrections": (
             diagnostics.canonical_name_corrections
         ),
+        "rejected_alternative_names": (
+            diagnostics.rejected_alternative_names
+        ),
         "ingredients_moved": diagnostics.ingredients_moved,
         "duplicates_removed": diagnostics.duplicates_removed,
+        "ingredient_warnings": diagnostics.ingredient_warnings,
         "uncertainties_generated": diagnostics.uncertainties_generated,
         "cooking_method_changes": diagnostics.cooking_method_changes,
         "name_disagreement_warnings": (
@@ -858,6 +864,7 @@ def _emit_diagnostics(
         "semantic_validation_warnings": semantic_warnings,
         "normalization_seconds": diagnostics.duration_seconds,
         "vision_inference_seconds": metrics.vision_seconds,
+        "post_processing_seconds": diagnostics.duration_seconds,
         "total_seconds": metrics.total_seconds,
     }
 
@@ -872,6 +879,9 @@ def _emit_diagnostics(
                 {
                     "canonical_name_corrections": len(
                         diagnostics.canonical_name_corrections
+                    ),
+                    "rejected_alternative_names": len(
+                        diagnostics.rejected_alternative_names
                     ),
                     "ingredients_moved": len(
                         diagnostics.ingredients_moved
@@ -1064,6 +1074,7 @@ def recognize_food_with_metrics(
 
     if show_diagnostics and raw_payload is not None:
         _LAST_DIAGNOSTICS = _emit_diagnostics(
+            raw_ollama_response=raw_response,
             raw_payload=raw_payload,
             normalized_payload=normalized_payload,
             diagnostics=norm_diagnostics,
