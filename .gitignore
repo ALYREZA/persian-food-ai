@@ -1,0 +1,37 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Type checkers / test
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local run output
+result.json
+
+# Hugging Face / model caches (if ever downloaded into the repo)
+.cache/
+*.pt
+*.bin
+*.safetensors
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
