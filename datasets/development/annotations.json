@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "split": "development",
+  "description": "Development and regression fixtures. meal.jpg is intentionally here and must not be treated as held-out evaluation data.",
+  "images": [
+    {
+      "image_id": "meal_dev_001",
+      "image_path": "images/meal.jpg",
+      "source": "project fixture (meal.jpg)",
+      "license": "project-local",
+      "is_food": true,
+      "cuisine": "Persian",
+      "category": "persian_stews",
+      "expected_main_dish": {
+        "name_en": "Ghormeh Sabzi",
+        "name_fa": "قرمه سبزی",
+        "canonical_id": "ghormeh_sabzi",
+        "role": "main"
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [
+        "ghormeh_sabzi",
+        "chelow_saffron",
+        "salad_shirazi",
+        "radish_flower",
+        "dill"
+      ],
+      "expected_items": [
+        {
+          "name_en": "Ghormeh Sabzi",
+          "name_fa": "قرمه سبزی",
+          "canonical_id": "ghormeh_sabzi",
+          "role": "main"
+        },
+        {
+          "name_en": "Chelow with saffron rice",
+          "name_fa": "چلو زعفرانی",
+          "canonical_id": "chelow_saffron",
+          "role": "side",
+          "notes": "White rice topped with yellow/orange saffron-colored rice counts as one rice item"
+        },
+        {
+          "name_en": "Salad Shirazi",
+          "name_fa": "سالاد شیرازی",
+          "canonical_id": "salad_shirazi",
+          "role": "side"
+        },
+        {
+          "name_en": "Radish flower garnish",
+          "name_fa": "تربچه گل‌آرایی‌شده",
+          "canonical_id": "radish_flower",
+          "role": "garnish"
+        },
+        {
+          "name_en": "Dill",
+          "name_fa": "شوید",
+          "canonical_id": "dill",
+          "role": "garnish"
+        }
+      ],
+      "visible_ingredients": [
+        "dark herb stew",
+        "kidney beans",
+        "meat chunks",
+        "white rice",
+        "yellow rice",
+        "diced cucumber",
+        "tomato",
+        "radish",
+        "dill"
+      ],
+      "ambiguous_ingredients": [
+        "dried Persian lime",
+        "saffron"
+      ],
+      "relevant_uncertainties": [
+        "meat species",
+        "exact herb composition",
+        "oil quantity",
+        "exact seasoning",
+        "whether saffron is the actual coloring ingredient"
+      ],
+      "unexpected_item_names_en": [
+        "Zereshk Polo",
+        "Fesenjan",
+        "Gheymeh"
+      ],
+      "notes": "Regression fixture migrated from tests/ground_truth.json. Do not optimize production settings against this image alone.",
+      "difficulty": "medium",
+      "split": "development"
+    }
+  ]
+}

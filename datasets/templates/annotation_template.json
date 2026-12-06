@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "split": "evaluation",
+  "description": "Copy this template when adding a new held-out image. Never paste annotation fields into recognition prompts.",
+  "images": [
+    {
+      "image_id": "eval_0001",
+      "image_path": "images/example_dish.jpg",
+      "source": "photographer / URL / collection name",
+      "license": "CC-BY-4.0 or project-local",
+      "is_food": true,
+      "cuisine": "Persian",
+      "category": "persian_stews",
+      "expected_main_dish": {
+        "name_en": "Ghormeh Sabzi",
+        "name_fa": "قرمه سبزی",
+        "canonical_id": "ghormeh_sabzi",
+        "role": "main"
+      },
+      "acceptable_main_dishes": [
+        {
+          "name_en": "Alternative acceptable label for ambiguous images",
+          "name_fa": "",
+          "canonical_id": null,
+          "role": "main",
+          "notes": "Use only when the image is genuinely ambiguous"
+        }
+      ],
+      "canonical_food_ids": [
+        "ghormeh_sabzi"
+      ],
+      "expected_items": [
+        {
+          "name_en": "Ghormeh Sabzi",
+          "name_fa": "قرمه سبزی",
+          "canonical_id": "ghormeh_sabzi",
+          "role": "main"
+        },
+        {
+          "name_en": "Chelow",
+          "name_fa": "چلو",
+          "canonical_id": "chelow",
+          "role": "side",
+          "notes": "Annotate garnishes separately. Hidden ingredients are not required."
+        }
+      ],
+      "visible_ingredients": [
+        "dark herb stew",
+        "kidney beans"
+      ],
+      "ambiguous_ingredients": [
+        "dried Persian lime"
+      ],
+      "relevant_uncertainties": [
+        "meat species"
+      ],
+      "unexpected_item_names_en": [
+        "Zereshk Polo"
+      ],
+      "notes": "Only label clearly visible foods. Prefer knowledge IDs from knowledge/persian_foods.json.",
+      "difficulty": "medium",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_nonfood_0001",
+      "image_path": "images/example_nonfood.jpg",
+      "source": null,
+      "license": null,
+      "is_food": false,
+      "cuisine": null,
+      "category": null,
+      "expected_main_dish": null,
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [],
+      "visible_ingredients": [],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Non-food control image",
+      "difficulty": "non_food",
+      "split": "evaluation"
+    }
+  ]
+}

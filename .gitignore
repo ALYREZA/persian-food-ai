@@ -29,8 +29,15 @@ result_4b_v3_1.json
 result_4b_v3_1_normalized.json
 result.json
 
-# Keep benchmark directory; ignore bulky local reruns if desired
-# benchmarks/*.json is intentionally tracked when committed by the user
+# Benchmark prediction caches and local reports (keep directory placeholders)
+benchmarks/predictions/*
+!benchmarks/predictions/.gitkeep
+benchmarks/reports/*
+!benchmarks/reports/.gitkeep
+benchmarks/logs/*
+!benchmarks/logs/.gitkeep
+# Timestamped single-image benchmark dumps may still be committed intentionally
+# benchmarks/benchmark_*.json
 
 # Hugging Face / model caches (if ever downloaded into the repo)
 .cache/

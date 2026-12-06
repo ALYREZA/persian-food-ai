@@ -17,18 +17,22 @@ persian-food-ai/
 ├── qwen_vision.py
 ├── food_normalizer.py
 ├── caloriek.py
-├── benchmark_vision.py
+├── evaluate_vision.py          # dataset evaluation harness
+├── benchmark_vision.py         # single-image latency matrix
+├── evaluation/                 # schema, metrics, cache, reports
+├── datasets/
+│   ├── development/            # regression fixtures (meal.jpg)
+│   ├── evaluation/             # held-out images (empty until collected)
+│   └── templates/
 ├── prompts/
 │   └── recognition.txt
 ├── knowledge/
 │   └── persian_foods.json
 ├── tests/
-│   ├── images/
-│   ├── fixtures/
-│   ├── ground_truth.json
-│   ├── test_vision.py
-│   └── test_normalizer.py
 ├── benchmarks/
+│   ├── predictions/            # cached model outputs
+│   ├── reports/                # evaluation reports
+│   └── logs/
 ├── meal.jpg
 └── README.md
 ```
@@ -151,35 +155,114 @@ After structured parsing, recognition runs warning-only checks such as:
 
 Warnings are printed to stderr and recorded in benchmark metrics. They do **not** silently rewrite dish names. At most one corrective inference is attempted when JSON is invalid or a significant contradiction is detected.
 
-## Benchmarks
+## Dataset evaluation
+
+Scientific evaluation lives in `evaluate_vision.py` and the `evaluation/` package. The V3.1 recognition prompt, `qwen3-vl:4b-instruct`, and normalization layer stay frozen during measurement.
+
+### Dataset structure
+
+See [`datasets/README.md`](datasets/README.md).
+
+| Split | Role |
+| --- | --- |
+| `datasets/development/` | Regression fixtures (`meal.jpg`). Not held-out. |
+| `datasets/evaluation/` | Unseen images for generalization. Currently empty. |
+
+Annotations support food/non-food, cuisine, main dish, canonical IDs, multi-item roles (main/side/garnish), visible vs ambiguous ingredients, and acceptable alternate labels for ambiguous photos. Supported formats: JPG, JPEG, PNG, WebP.
+
+**Leakage prevention:** annotations are scored offline only. They are never injected into recognition prompts. Do not move evaluation images into development after prompt iteration.
+
+### Adding evaluation images
+
+1. Copy images into `datasets/evaluation/images/`.
+2. Add entries using `datasets/templates/annotation_template.json`.
+3. Prefer canonical IDs from `knowledge/persian_foods.json`.
+4. Validate without calling the model:
 
 ```bash
-# Default matrix: 768/4096, 1024/4096, 1024/8192, 1280/8192
-python benchmark_vision.py --image meal.jpg --runs 1
-
-# Single configuration
-python benchmark_vision.py --quick --image meal.jpg
-
-# Custom settings
-python benchmark_vision.py \
-  --model qwen3-vl:4b-instruct \
-  --image-size 1024 \
-  --num-ctx 8192 \
-  --image meal.jpg \
-  --output-dir benchmarks \
-  --runs 2
+python evaluate_vision.py --dataset evaluation --dry-run
 ```
 
-Each run records total time, load / prompt-eval / generation timings when Ollama provides them, tokens/sec, JSON validity, item counts, ground-truth comparison (when available), and semantic warnings. Cold-start vs warm is inferred from `load_duration`. Timestamped JSON files are written under `benchmarks/`; previous files are not overwritten.
+### Evaluation commands
 
-Ground truth in `tests/ground_truth.json` is used **only for evaluation**, never injected into recognition prompts.
+```bash
+# Dry-run / annotation check (development fixture)
+python evaluate_vision.py --dataset development --dry-run
+
+# Score development regression set with config C (1024 / 8192)
+python evaluate_vision.py --dataset development --configs C --warmup
+
+# Compare A–D on the same annotated images (when enough labels exist)
+python evaluate_vision.py --dataset evaluation --configs all --warmup
+
+# Resume interrupted runs (default); force rerun:
+python evaluate_vision.py --dataset evaluation --configs C --force
+
+# Limit images / repeat runs
+python evaluate_vision.py --dataset development --limit 1 --runs 2
+```
+
+Reports are written under `benchmarks/reports/<split>_<timestamp>/`:
+
+| Artifact | Contents |
+| --- | --- |
+| `evaluation_summary.json` | Aggregated measured metrics (null = not measured) |
+| `per_image_results.json` | Per-image scores + predictions |
+| `confusion_matrix.csv` | Main-dish confusion when IDs exist |
+| `evaluation_report.md` | Human-readable report |
+| `errors.json` | Failures that did not abort the run |
+| `configuration.json` | Model, prompt/knowledge hashes, dataset stats |
+
+Predictions are cached in `benchmarks/predictions/` by image content hash plus model/prompt/config fingerprints. Completed cache entries are reused unless `--force` is set. Execution is sequential by default.
+
+### Benchmark configurations
+
+| Config | Image size | Context |
+| --- | --- | --- |
+| A | 768 | 4096 |
+| B | 1024 | 4096 |
+| C | 1024 | 8192 |
+| D | 1280 | 8192 |
+
+Keep all other settings constant. Do **not** pick a production configuration from `meal.jpg` alone. When both raw and normalized payloads are available, reports compare them to quantify the normalization layer.
+
+### Metric definitions
+
+| Family | What is measured |
+| --- | --- |
+| Food detection | Accuracy / precision / recall / F1 for food vs non-food |
+| Main dish | Exact canonical ID accuracy, alias-aware accuracy, unknown rate, per-category accuracy, confusion matrix |
+| Multi-item | TP/FP/FN, precision/recall/F1, missing sides/garnishes, duplicates |
+| Ingredients | Visible recall when GT exists; unannotated predicted ingredients are **not** auto-counted as hallucinations |
+| Reliability | Valid JSON, schema validation, timeouts, errors, semantic warning rate |
+| Performance | Mean/median/P95 latency, cold vs warm, load / prompt-eval / generation / normalization time, tokens/sec |
+
+Missing metrics are reported as `null` / `N/A`, never as zero success.
+
+### Interpreting results
+
+- Measured values are empirical on the annotated set; they are not target KPIs.
+- Development scores on `meal.jpg` are regression checks, not generalization proof.
+- Prefer held-out `evaluation/` results with broad category coverage before changing production defaults.
+- Compare raw vs normalized summaries to see post-processing contribution without extra model calls.
+
+### Single-image latency matrix
+
+`benchmark_vision.py` remains available for quick latency sweeps on one image:
+
+```bash
+python benchmark_vision.py --image meal.jpg --runs 1
+python benchmark_vision.py --quick --image meal.jpg
+```
+
+Legacy provisional labels in `tests/ground_truth.json` are evaluation-only and are not injected into prompts.
 
 ## Tests
 
 Unit tests mock Ollama and do not load the vision model:
 
 ```bash
-python -m unittest tests.test_vision tests.test_normalizer -v
+python -m unittest tests.test_vision tests.test_normalizer tests.test_evaluation -v
 ```
 
 ## Output
