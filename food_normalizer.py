@@ -44,6 +44,8 @@ WEAK_COOKING_METHODS = {
     "plated",
     "presented",
     "traditional preparation",
+    "fresh herb",
+    "raw garnish",
     "unknown",
     "",
 }
@@ -387,8 +389,11 @@ def generate_uncertainties(
         inferred_blob = " ".join(inferred).lower()
         combined = f"{visible_blob} {inferred_blob}"
 
-        if "meat" in combined and not any(
-            species in combined for species in MEAT_SPECIES
+        existing_blob = " ".join(statements).lower()
+        if (
+            "meat" in combined
+            and not any(species in combined for species in MEAT_SPECIES)
+            and "meat species" not in existing_blob
         ):
             statements.append(
                 f"meat species for {name} is unknown"

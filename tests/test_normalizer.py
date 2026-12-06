@@ -75,6 +75,31 @@ class CanonicalNamingTests(unittest.TestCase):
         self.assertEqual(item["name_en"], "Radish flower garnish")
         self.assertEqual(item["name_fa"], "تربچه گل‌آرایی‌شده")
 
+    def test_radish_garnish_alias(self) -> None:
+        payload = {
+            "is_food": True,
+            "cuisine": "Persian",
+            "dish_name_fa": "وعده",
+            "dish_name_en": "Meal",
+            "items": [
+                {
+                    "name_fa": "زردچوبه",
+                    "name_en": "Radish garnish",
+                    "visible_ingredients": [
+                        "radish carved into flower shape"
+                    ],
+                    "inferred_ingredients": [],
+                    "cooking_method": "carved for presentation",
+                    "alternative_names": [],
+                }
+            ],
+            "uncertainties": [],
+        }
+        result = normalize_recognition(payload)
+        item = result["items"][0]
+        self.assertEqual(item["name_fa"], "تربچه گل‌آرایی‌شده")
+        self.assertEqual(item["cooking_method"], "unknown")
+
     def test_canonical_dish_names(self) -> None:
         match = lookup_canonical("Ghormeh Sabzi stew")
         self.assertIsNotNone(match)

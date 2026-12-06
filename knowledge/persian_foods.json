@@ -297,7 +297,7 @@
     "kind": "garnish",
     "name_fa": "تربچه",
     "name_en": "Radish",
-    "alternative_names": ["radishes", "sliced radish"],
+    "alternative_names": ["radishes", "sliced radish", "fresh radish"],
     "visual_characteristics": ["red and white radish pieces"],
     "distinguishing_characteristics": [],
     "typical_ingredients": ["radish"],
@@ -310,8 +310,10 @@
     "name_en": "Radish flower garnish",
     "alternative_names": [
       "radish flower",
+      "Radish garnish",
       "carved radish",
-      "radish carved into a flower shape"
+      "radish carved into a flower shape",
+      "radish carved into flower shape"
     ],
     "visual_characteristics": ["radish carved into a flower shape"],
     "distinguishing_characteristics": [],
