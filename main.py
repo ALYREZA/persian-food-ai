@@ -4,7 +4,7 @@ import json
 import time
 from pathlib import Path
 
-from qwen_vision import recognize_food
+from qwen_vision import MODEL_NAME, recognize_food
 from caloriek import CalorieK
 
 
@@ -86,7 +86,7 @@ def analyze_meal(image_path, device=None):
         "nutrition": nutrition,
         "validation": validate_nutrition(nutrition),
         "metadata": {
-            "recognition_model": "qwen3-vl:2b-instruct",
+            "recognition_model": MODEL_NAME,
             "nutrition_model": "Dralkh/CalorieK",
             "nutrition_scope": "whole_image",
             "estimated": True,

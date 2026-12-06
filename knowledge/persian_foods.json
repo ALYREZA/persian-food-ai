@@ -1,0 +1,236 @@
+[
+  {
+    "id": "ghormeh_sabzi",
+    "name_fa": "قرمه سبزی",
+    "name_en": "Ghormeh Sabzi",
+    "alternative_names": ["Khoresh Ghormeh Sabzi", "Qormeh Sabzi"],
+    "visual_characteristics": [
+      "dark green to dark brown herb stew",
+      "visible kidney beans",
+      "meat chunks in stew",
+      "often a round brown dried lime"
+    ],
+    "distinguishing_characteristics": [
+      "herb-forward dark stew with kidney beans",
+      "not tomato-red like Gheymeh",
+      "not glossy walnut-brown like Fesenjan"
+    ],
+    "typical_ingredients": [
+      "parsley",
+      "coriander",
+      "fenugreek",
+      "leek or chives",
+      "kidney beans",
+      "meat",
+      "dried Persian lime",
+      "onion",
+      "oil"
+    ],
+    "commonly_confused_with": ["gheymeh", "karafs", "fesenjan"]
+  },
+  {
+    "id": "gheymeh",
+    "name_fa": "قیمه",
+    "name_en": "Gheymeh",
+    "alternative_names": ["Khoresh Gheymeh", "Gheimeh"],
+    "visual_characteristics": [
+      "tomato-based orange-red stew",
+      "yellow split peas",
+      "meat pieces",
+      "often fried potato sticks on top",
+      "may include dried lime"
+    ],
+    "distinguishing_characteristics": [
+      "tomato color and yellow split peas",
+      "not dark green herb stew"
+    ],
+    "typical_ingredients": [
+      "tomato",
+      "yellow split peas",
+      "meat",
+      "dried Persian lime",
+      "fried potatoes",
+      "onion",
+      "oil"
+    ],
+    "commonly_confused_with": ["ghormeh_sabzi", "bademjan"]
+  },
+  {
+    "id": "fesenjan",
+    "name_fa": "فسنجان",
+    "name_en": "Fesenjan",
+    "alternative_names": ["Khoresh Fesenjan", "Fesenjoon"],
+    "visual_characteristics": [
+      "thick dark brown stew",
+      "smooth walnut texture",
+      "often poultry pieces"
+    ],
+    "distinguishing_characteristics": [
+      "walnut-pomegranate brown color and thickness",
+      "usually no kidney beans",
+      "dark color alone is insufficient"
+    ],
+    "typical_ingredients": [
+      "ground walnuts",
+      "pomegranate molasses",
+      "poultry or meat",
+      "onion",
+      "oil"
+    ],
+    "commonly_confused_with": ["ghormeh_sabzi"]
+  },
+  {
+    "id": "karafs",
+    "name_fa": "خورش کرفس",
+    "name_en": "Karafs",
+    "alternative_names": ["Khoresh Karafs", "Celery Stew"],
+    "visual_characteristics": [
+      "herb stew with visible celery pieces",
+      "green herbs",
+      "meat chunks"
+    ],
+    "distinguishing_characteristics": [
+      "celery stalks or pieces must be visible"
+    ],
+    "typical_ingredients": [
+      "celery",
+      "parsley",
+      "mint",
+      "meat",
+      "onion",
+      "lime juice",
+      "oil"
+    ],
+    "commonly_confused_with": ["ghormeh_sabzi"]
+  },
+  {
+    "id": "bademjan",
+    "name_fa": "خورش بادمجان",
+    "name_en": "Bademjan",
+    "alternative_names": ["Khoresh Bademjan", "Eggplant Stew"],
+    "visual_characteristics": [
+      "eggplant pieces",
+      "tomato-based red sauce",
+      "often meat"
+    ],
+    "distinguishing_characteristics": [
+      "eggplant shape and skin must be visible"
+    ],
+    "typical_ingredients": [
+      "eggplant",
+      "tomato",
+      "meat",
+      "onion",
+      "oil"
+    ],
+    "commonly_confused_with": ["gheymeh"]
+  },
+  {
+    "id": "chelow",
+    "name_fa": "چلو",
+    "name_en": "Chelow",
+    "alternative_names": ["Persian white rice", "steamed rice"],
+    "visual_characteristics": [
+      "cooked white long-grain rice",
+      "often mounded"
+    ],
+    "distinguishing_characteristics": [
+      "plain white rice without mixed inclusions"
+    ],
+    "typical_ingredients": ["rice", "salt", "oil or butter"],
+    "commonly_confused_with": ["saffron_rice", "zereshk_polo"]
+  },
+  {
+    "id": "saffron_rice",
+    "name_fa": "برنج زعفرانی",
+    "name_en": "Saffron rice",
+    "alternative_names": ["Tahdig saffron top", "yellow rice topping"],
+    "visual_characteristics": [
+      "yellow or orange-colored rice grains",
+      "often layered on white rice"
+    ],
+    "distinguishing_characteristics": [
+      "color from saffron or similar coloring",
+      "not red barberries",
+      "not shredded cheese"
+    ],
+    "typical_ingredients": ["rice", "saffron", "butter or oil"],
+    "commonly_confused_with": ["zereshk_polo", "chelow"]
+  },
+  {
+    "id": "zereshk_polo",
+    "name_fa": "زرشک پلو",
+    "name_en": "Zereshk Polo",
+    "alternative_names": ["Barberry rice"],
+    "visual_characteristics": [
+      "rice with distinct red barberries",
+      "often saffron-colored rice"
+    ],
+    "distinguishing_characteristics": [
+      "requires visible red barberries",
+      "saffron color alone is not enough"
+    ],
+    "typical_ingredients": [
+      "rice",
+      "barberries",
+      "saffron",
+      "butter or oil",
+      "sugar"
+    ],
+    "commonly_confused_with": ["saffron_rice", "chelow"]
+  },
+  {
+    "id": "baghali_polo",
+    "name_fa": "باقالی پلو",
+    "name_en": "Baghali Polo",
+    "alternative_names": ["Dill and fava bean rice"],
+    "visual_characteristics": [
+      "rice mixed with dill",
+      "broad beans or fava beans visible"
+    ],
+    "distinguishing_characteristics": [
+      "green dill flecks and beans in the rice"
+    ],
+    "typical_ingredients": ["rice", "dill", "broad beans", "oil"],
+    "commonly_confused_with": ["chelow", "adas_polo"]
+  },
+  {
+    "id": "adas_polo",
+    "name_fa": "عدس پلو",
+    "name_en": "Adas Polo",
+    "alternative_names": ["Lentil rice"],
+    "visual_characteristics": [
+      "rice mixed with brown or green lentils",
+      "often raisins or dates"
+    ],
+    "distinguishing_characteristics": [
+      "lentils mixed through the rice"
+    ],
+    "typical_ingredients": ["rice", "lentils", "onion", "oil", "raisins"],
+    "commonly_confused_with": ["baghali_polo", "chelow"]
+  },
+  {
+    "id": "salad_shirazi",
+    "name_fa": "سالاد شیرازی",
+    "name_en": "Salad Shirazi",
+    "alternative_names": ["Shirazi salad"],
+    "visual_characteristics": [
+      "finely diced cucumber",
+      "finely diced tomato",
+      "typically diced onion",
+      "light dressing"
+    ],
+    "distinguishing_characteristics": [
+      "small uniform dice of cucumber and tomato"
+    ],
+    "typical_ingredients": [
+      "cucumber",
+      "tomato",
+      "onion",
+      "lime juice",
+      "salt",
+      "dried mint"
+    ],
+    "commonly_confused_with": []
+  }
+]

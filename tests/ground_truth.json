@@ -1,0 +1,66 @@
+{
+  "meal.jpg": {
+    "description": "Provisional reference annotation for evaluation only. Never inject into recognition prompts.",
+    "main_dish": {
+      "name_en": "Ghormeh Sabzi",
+      "name_fa": "قرمه سبزی"
+    },
+    "side_dishes": [
+      {
+        "name_en": "Chelow with saffron-colored rice",
+        "name_fa": "چلو زعفرانی",
+        "notes": "White rice topped with yellow/orange saffron-colored rice counted as one item"
+      },
+      {
+        "name_en": "Salad Shirazi",
+        "name_fa": "سالاد شیرازی"
+      }
+    ],
+    "garnishes": [
+      {
+        "name_en": "radish and dill",
+        "name_fa": "تربچه و شوید"
+      }
+    ],
+    "expected_item_names_en": [
+      "Ghormeh Sabzi",
+      "Chelow",
+      "Salad Shirazi",
+      "radish",
+      "dill"
+    ],
+    "acceptable_rice_names": [
+      "Chelow",
+      "Chelow with saffron rice",
+      "Chelow with saffron-colored rice",
+      "Saffron rice",
+      "Persian rice"
+    ],
+    "unexpected_item_names_en": [
+      "Zereshk Polo",
+      "Fesenjan",
+      "Gheymeh"
+    ],
+    "visible_evidence": [
+      "dark herb stew",
+      "kidney beans",
+      "meat chunks",
+      "white rice",
+      "yellow rice",
+      "diced cucumber",
+      "tomato",
+      "radish",
+      "dill"
+    ],
+    "likely_ingredients": [
+      "dried Persian lime"
+    ],
+    "unknown": [
+      "meat species",
+      "exact herb composition",
+      "oil quantity",
+      "exact seasoning",
+      "whether saffron is the actual coloring ingredient"
+    ]
+  }
+}

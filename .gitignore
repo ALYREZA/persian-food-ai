@@ -22,6 +22,11 @@ htmlcov/
 
 # Local run output
 outputs/
+result_4b_v2.json
+result.json
+
+# Keep benchmark directory; ignore bulky local reruns if desired
+# benchmarks/*.json is intentionally tracked when committed by the user
 
 # Hugging Face / model caches (if ever downloaded into the repo)
 .cache/

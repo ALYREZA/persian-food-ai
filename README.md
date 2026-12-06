@@ -1,12 +1,33 @@
 # Persian Food AI
 
-Analyze a meal photo: identify Iranian/Persian dishes (and other cuisines) with a vision LLM, then estimate calories and macros with CalorieK.
+Local meal-photo analysis: identify Iranian and international dishes with Qwen3-VL via Ollama, then estimate calories and macros with CalorieK.
 
-## Pipeline
+## Architecture
 
-1. **Recognition** — [Qwen3-VL 2B](https://ollama.com/library/qwen3-vl) via [Ollama](https://ollama.com) returns structured JSON (Persian + English names, ingredients, cooking method).
-2. **Nutrition** — [CalorieK](https://huggingface.co/Dralkh/CalorieK) (SigLIP2 vision + nutrition head) estimates calories, weight, protein, carbs, and fat for the whole image.
-3. **Validation** — cross-checks predicted calories against macros (`4P + 4C + 9F`) and flags large mismatches.
+1. **Recognition** — `qwen_vision.py` sends a resized meal photo to a local Ollama vision model (`qwen3-vl:4b-instruct` by default) and returns structured JSON (Persian + English names, visible vs inferred ingredients, cooking method, uncertainties).
+2. **Nutrition** — `caloriek.py` runs [CalorieK](https://huggingface.co/Dralkh/CalorieK) (SigLIP2 + nutrition head) for whole-image calorie and macronutrient estimates.
+3. **Validation** — `main.py` cross-checks predicted calories against macros (`4P + 4C + 9F`). Recognition also applies lightweight semantic warnings (duplicates, Zereshk Polo without barberries, contradictory claims).
+
+Prompt text and Persian dish knowledge live outside the Python module:
+
+```text
+persian-food-ai/
+├── main.py
+├── qwen_vision.py
+├── caloriek.py
+├── benchmark_vision.py
+├── prompts/
+│   └── recognition.txt
+├── knowledge/
+│   └── persian_foods.json
+├── tests/
+│   ├── images/
+│   ├── ground_truth.json
+│   └── test_vision.py
+├── benchmarks/
+├── meal.jpg
+└── README.md
+```
 
 ## Requirements
 
@@ -15,7 +36,7 @@ Analyze a meal photo: identify Iranian/Persian dishes (and other cuisines) with 
 - Vision model:
 
 ```bash
-ollama pull qwen3-vl:2b
+ollama pull qwen3-vl:4b-instruct
 ```
 
 - GPU optional (`cuda` / `mps`); CPU works but is slower for CalorieK
@@ -30,22 +51,103 @@ pip install ollama pydantic torch torchvision transformers pillow huggingface_hu
 
 CalorieK weights download from Hugging Face on first run (`Dralkh/CalorieK`).
 
+## Configuration
+
+Recognition settings are controlled by environment variables:
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `VISION_MODEL` | `qwen3-vl:4b-instruct` | Ollama model name |
+| `VISION_IMAGE_SIZE` | `1024` | Max image edge (px), aspect ratio preserved |
+| `VISION_NUM_CTX` | `8192` | Context window |
+| `VISION_NUM_PREDICT` | `2048` | Max output tokens |
+| `VISION_TEMPERATURE` | `0` | Sampling temperature |
+| `VISION_KEEP_ALIVE` | `5m` | How long Ollama keeps the model loaded |
+| `VISION_TIMEOUT` | `180` | Request timeout (seconds) |
+| `VISION_STREAM` | `true` | Stream tokens to stderr |
+
+Invalid values raise a clear configuration error.
+
 ## Usage
 
-Full pipeline (recognition + nutrition → JSON file):
+### Full pipeline
 
 ```bash
 python main.py meal.jpg
 python main.py meal.jpg --output outputs/result.json
-python main.py meal.jpg --device mps   # or cpu / cuda
+python main.py meal.jpg --device mps
 ```
 
-Modules alone:
+### Recognition only
 
 ```bash
 python qwen_vision.py meal.jpg
+
+VISION_MODEL=qwen3-vl:4b-instruct \
+python -u qwen_vision.py meal.jpg > result_4b_v2.json
+```
+
+Live model output streams to stderr; final JSON goes to stdout.
+
+### Nutrition only
+
+```bash
 python caloriek.py meal.jpg
-python test_qwen.py meal.jpg   # writes outputs/diagnostic_results.json
+```
+
+### Diagnostics
+
+```bash
+python test_qwen.py meal.jpg
+```
+
+## Visible vs inferred ingredients
+
+- **visible_ingredients** — only what can be seen in the photograph (color, shape, texture).
+- **inferred_ingredients** — recipe-likely items that are not clearly observable (for example oil quantity or seasoning).
+
+The model must not list a traditional recipe ingredient as visible merely because the dish name suggests it.
+
+## Semantic validation
+
+After structured parsing, recognition runs warning-only checks such as:
+
+- duplicate food items
+- multiple rice dishes that are likely one plated rice serving
+- Zereshk Polo without reported barberry evidence
+- contradictory or overconfident classifications
+
+Warnings are printed to stderr and recorded in benchmark metrics. They do **not** silently rewrite dish names. At most one corrective inference is attempted when JSON is invalid or a significant contradiction is detected.
+
+## Benchmarks
+
+```bash
+# Default matrix: 768/4096, 1024/4096, 1024/8192, 1280/8192
+python benchmark_vision.py --image meal.jpg --runs 1
+
+# Single configuration
+python benchmark_vision.py --quick --image meal.jpg
+
+# Custom settings
+python benchmark_vision.py \
+  --model qwen3-vl:4b-instruct \
+  --image-size 1024 \
+  --num-ctx 8192 \
+  --image meal.jpg \
+  --output-dir benchmarks \
+  --runs 2
+```
+
+Each run records total time, load / prompt-eval / generation timings when Ollama provides them, tokens/sec, JSON validity, item counts, ground-truth comparison (when available), and semantic warnings. Cold-start vs warm is inferred from `load_duration`. Timestamped JSON files are written under `benchmarks/`; previous files are not overwritten.
+
+Ground truth in `tests/ground_truth.json` is used **only for evaluation**, never injected into recognition prompts.
+
+## Tests
+
+Unit tests mock Ollama and do not load the vision model:
+
+```bash
+python -m unittest tests.test_vision -v
 ```
 
 ## Output
@@ -60,20 +162,19 @@ Example fields in `outputs/result.json`:
 | `metadata` | Models used and timing |
 | `limitations` | Known estimation caveats |
 
-## Project layout
+## Performance tips
 
-```
-main.py           # CLI orchestration
-qwen_vision.py    # Ollama + Qwen3-VL food recognition
-caloriek.py       # CalorieK nutrition estimator
-test_qwen.py      # Prompt diagnostics
-meal.jpg          # Sample image
-outputs/          # result + diagnostic JSON
-```
+- Prefer `VISION_IMAGE_SIZE=1024` as a balance of detail and speed on Apple Silicon.
+- Keep `VISION_KEEP_ALIVE=5m` (or longer) during interactive use so the model stays warm.
+- Use `VISION_TEMPERATURE=0` for more stable structured JSON.
+- Reduce `VISION_NUM_CTX` to `4096` if memory is tight and prompts stay short.
+- Stream to stderr (`VISION_STREAM=true`) for progress; redirect stdout only when saving JSON.
 
-## Limitations
+## Known limitations
 
-- Portions are visual estimates only.
-- Hidden oils and sauces are often missed.
-- Persian-cuisine recognition is prompted, not formally validated.
-- Nutrition is for the **whole image**, not per dish item.
+- Portions and nutrition are visual estimates for the **whole image**, not per dish.
+- Hidden oils, sauces, and seasoning are often invisible.
+- Small garnishes can still be missed by a 4B vision model.
+- Similar Iranian stews (Ghormeh Sabzi / Gheymeh / Fesenjan) remain confusable under poor lighting.
+- Semantic validation cannot see the image; it only checks internal consistency of the JSON.
+- Persian-cuisine recognition is prompted with a small curated knowledge file, not fine-tuned.
