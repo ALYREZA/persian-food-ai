@@ -19,7 +19,7 @@ def average_hash(image_path: str | Path, hash_size: int = 8) -> str:
             (hash_size, hash_size),
             Image.Resampling.LANCZOS,
         )
-        pixels = list(image.getdata())
+        pixels = list(image.get_flattened_data())
     mean = sum(pixels) / max(len(pixels), 1)
     bits = "".join("1" if pixel >= mean else "0" for pixel in pixels)
     return f"{int(bits, 2):0{hash_size * hash_size // 4}x}"

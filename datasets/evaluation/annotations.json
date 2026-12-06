@@ -1018,6 +1018,188 @@
       "notes": "Wikimedia Commons seed. File:Chinese Chow mein noodles in Po Toi.jpg. Artist: Peachyeung316",
       "difficulty": "medium",
       "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_steak_001",
+      "image_path": "images/eval_intl_steak_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Charcoal_Steak.jpg",
+      "license": "CC BY-SA 4.0",
+      "is_food": true,
+      "cuisine": "International",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Grilled steak",
+        "name_fa": "استیک گریل",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Grilled steak",
+          "name_fa": "استیک گریل",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "beef steak",
+        "grill marks"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Charcoal Steak.jpg. Artist: WikiForAfrica",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_soup_001",
+      "image_path": "images/eval_intl_soup_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tomato_soup_in_a_sourdough_bread_bowl_%2820179439271%29.jpg",
+      "license": "CC BY 2.0",
+      "is_food": true,
+      "cuisine": "International",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Tomato soup",
+        "name_fa": "سوپ گوجه",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Tomato soup",
+          "name_fa": "سوپ گوجه",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "red soup"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Tomato soup in a sourdough bread bowl (20179439271).jpg. Artist: Ruth Hartnup from Vancouver, Canada",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_ramen_001",
+      "image_path": "images/eval_intl_ramen_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ramen_Bowl_2.jpg",
+      "license": "CC BY 4.0",
+      "is_food": true,
+      "cuisine": "Japanese",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Ramen",
+        "name_fa": "رامن",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Ramen",
+          "name_fa": "رامن",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "noodles",
+        "broth"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Ramen Bowl 2.jpg. Artist: Shisma",
+      "difficulty": "medium",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_fish_001",
+      "image_path": "images/eval_intl_fish_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Grilled_fish_fillet_%282%29.jpg",
+      "license": "CC BY 2.0",
+      "is_food": true,
+      "cuisine": "International",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Grilled fish",
+        "name_fa": "ماهی گریل",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Grilled fish",
+          "name_fa": "ماهی گریل",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "fish fillet"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Grilled fish fillet (2).jpg. Artist: François Nguyen",
+      "difficulty": "easy",
+      "split": "evaluation"
+    },
+    {
+      "image_id": "eval_intl_fruit_001",
+      "image_path": "images/eval_intl_fruit_001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Fruit_Salad_Or_Fruit_Bowl.jpg",
+      "license": "CC BY-SA 4.0",
+      "is_food": true,
+      "cuisine": "International",
+      "category": "international",
+      "expected_main_dish": {
+        "name_en": "Fruit salad",
+        "name_fa": "سالاد میوه",
+        "canonical_id": null,
+        "role": "main",
+        "notes": null
+      },
+      "acceptable_main_dishes": [],
+      "canonical_food_ids": [],
+      "expected_items": [
+        {
+          "name_en": "Fruit salad",
+          "name_fa": "سالاد میوه",
+          "canonical_id": null,
+          "role": "main",
+          "notes": null
+        }
+      ],
+      "visible_ingredients": [
+        "cut fruit"
+      ],
+      "ambiguous_ingredients": [],
+      "relevant_uncertainties": [],
+      "unexpected_item_names_en": [],
+      "notes": "Wikimedia Commons seed. File:Fruit Salad Or Fruit Bowl.jpg. Artist: Manjeshwari poet mysore",
+      "difficulty": "easy",
+      "split": "evaluation"
     }
   ]
 }

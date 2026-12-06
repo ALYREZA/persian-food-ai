@@ -18,3 +18,9 @@ Third-party media used in evaluation datasets.
 - `eval_intl_croissant_001` — File:Pain au chocolat Luc Viatour.jpg — CC BY-SA 3.0 — Luc Viatour — https://commons.wikimedia.org/wiki/File:Pain_au_chocolat_Luc_Viatour.jpg
 - `eval_intl_pancakes_001` — File:Pancake with maple syrup 1.jpg — CC BY-SA 4.0 — Maffeth.opiana — https://commons.wikimedia.org/wiki/File:Pancake_with_maple_syrup_1.jpg
 - `eval_intl_noodles_001` — File:Chinese Chow mein noodles in Po Toi.jpg — CC BY-SA 4.0 — Peachyeung316 — https://commons.wikimedia.org/wiki/File:Chinese_Chow_mein_noodles_in_Po_Toi.jpg
+
+- `eval_intl_steak_001` — File:Charcoal Steak.jpg — CC BY-SA 4.0 — WikiForAfrica — https://commons.wikimedia.org/wiki/File:Charcoal_Steak.jpg
+- `eval_intl_soup_001` — File:Tomato soup in a sourdough bread bowl (20179439271).jpg — CC BY 2.0 — Ruth Hartnup from Vancouver, Canada — https://commons.wikimedia.org/wiki/File:Tomato_soup_in_a_sourdough_bread_bowl_%2820179439271%29.jpg
+- `eval_intl_ramen_001` — File:Ramen Bowl 2.jpg — CC BY 4.0 — Shisma — https://commons.wikimedia.org/wiki/File:Ramen_Bowl_2.jpg
+- `eval_intl_fish_001` — File:Grilled fish fillet (2).jpg — CC BY 2.0 — François Nguyen — https://commons.wikimedia.org/wiki/File:Grilled_fish_fillet_%282%29.jpg
+- `eval_intl_fruit_001` — File:Fruit Salad Or Fruit Bowl.jpg — CC BY-SA 4.0 — Manjeshwari poet mysore — https://commons.wikimedia.org/wiki/File:Fruit_Salad_Or_Fruit_Bowl.jpg
